@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <title>Project Brain — flow map</title>
 <!--
-  HUMAN-FACING VIEW of the project flow map. Canonical topology = the Nodes / Functions / Edges tables in project-brain.md.
-  This file is data-driven: edit the NODES / EDGES arrays below; layout is by explicit x,y (grid units).
-  Maintained by the metacognition skill.
+  THE PROJECT FLOW MAP. The NODES / EDGES / DESC arrays below are the topology, and its only copy.
+  Topology only: what feeds, informs or blocks what, and which function writes which slot. No dates (gantt.html),
+  no tasks (next-session.md). The red spine is the binding constraint: the one thing whose release moves the project.
+  Layout is by explicit x,y (grid units). Data block refreshed by the end-of-day skill, audited by metacognition.
 -->
 <style>
   :root{
@@ -105,7 +106,7 @@
 
 <div id="wrap">
   <h1>Project Brain — flow map</h1>
-  <p class="sub">MSCA-PF <b>{{PROJECT-ACRONYM}}</b> · convergence toward Part B1, scored Excellence 50 / Impact 30 / Implementation 20 · canonical topology in <code>project-brain.md</code></p>
+  <p class="sub">MSCA-PF <b>{{PROJECT-ACRONYM}}</b> · convergence toward Part B1, scored Excellence 50 / Impact 30 / Implementation 20 </p>
 
   <div id="legend"></div>
   <div class="controls">
@@ -133,7 +134,7 @@
 const NODES = [
   /* PLACEHOLDER TOPOLOGY. Every node below is generic. Replace them with your own artifacts and
      functions, keep the shape: id, label, x, y, and st (a state key from FILL, below).
-     The canonical tables live in project-brain.md — edit there first, regenerate this in the same turn. */
+     This array is the only copy. */
 
   // Research zone
   {id:"IDEA",label:"research idea",x:90,y:82,st:"locked"},
@@ -204,7 +205,7 @@ const EDGES = [
   ["HOOK","S11","feed","the claim the objectives have to defend"],
   ["POS","S11","feed","the framing sentence"],
   ["QUEUE","PAPERS","feed","what to read next"],
-  ["PAPERS","KEY","feed","forms become anchors"],
+  ["PAPERS","KEY","feed","analyses become anchors"],
   ["KEY","S11","constrain","no gap sentence without a gap quote"],
   ["IDEA","S12","feed","method follows from the idea"],
   ["HOST","S13","feed","supervisor record and training offer"],
@@ -411,7 +412,7 @@ const DESC={
   IDEA:"The research idea in your own words, before a template shapes it. Freeze it the day its science moves into the drafts folder.",
   HOOK:"The defensible novelty claim — the specific intersection, not the generic technique.",
   POS:"The one-sentence framing the whole of §1.1 hangs from.",
-  PAPERS:"The three corpora and their per-paper analysis forms. Reference by design; only the digests are audited.",
+  PAPERS:"The three corpora and their per-paper analyses. Reference by design; only the digests are audited.",
   KEY:"The citation backbone: the gap, its nearest prior art, the anchors per theme, and the verbatim gap quotes.",
   QUEUE:"What to read next and why — the order the index does not carry.",
   HOST:"The host and supervisor: profile, research direction, and one decisions digest per meeting.",
@@ -464,7 +465,7 @@ const EMPTY_PANEL = `
   <p><span class="k">The red backbone is what currently limits the next output.</span> Redraw it when the constraint moves — that redrawing is the point of this map. A backbone that is still a loop means work is going out and coming back; a backbone that has become a line means nothing is waiting on anyone else.</p>
   <p><span class="k">The two tracks do not compete.</span> Part B1 usually waits on other people. The administrative half usually waits on you, because someone has to type it into the portal by hand. Nothing on this map can advance that for you.</p>
   <p><span class="k">The orange band</span> at the bottom holds functions rather than files: the tasks and workflows that write into the slots above. A ᴳ marker or a dotted orange edge means the function never writes on its own — it proposes, and you approve.</p>
-  <p>Click any block to see its role, state and connections. Canonical topology lives in <code>project-brain.md</code>; this view is generated from it.</p>`;
+  <p>Click any block to see its role, state and connections. The data block of this file is the only copy of the topology.</p>`;
 
 function updatePanel(n, isPinned=false){
   if(!n){

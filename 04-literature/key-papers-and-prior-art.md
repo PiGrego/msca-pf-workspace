@@ -42,7 +42,7 @@ checked at all. **Never write one from memory.**
 - **One paper enters a layer only when it does work.** A paper that is merely relevant belongs in the
   index, not here.
 - **Update this file in the same turn a paper's role changes** — promoted, demoted, or contradicted.
-- **Read the analysis forms behind a paragraph's own citations before rewriting that paragraph.** The
-  backbone is a summary; the forms are the evidence.
+- **Read the analyses behind a paragraph's own citations before rewriting that paragraph.** The backbone is
+  a summary; the analyses are the evidence.
 - When a later paper by the same group solves a limitation you cited, that limitation is gone. Check
   before the claim carries weight.

@@ -12,7 +12,7 @@
 
 ## Promote to selected
 
-Papers that earned a full read and an upgraded, citation-grade form beside their original. Move a row
+Papers that earned a deep, citation-grade analysis. Move a row
 here only after the deep read, never in anticipation, and set the index row's `Status` to `selected` in
 the same turn — that column is the record, this table is the working list.
 
@@ -21,7 +21,7 @@ the same turn — that column is the record, this table is the working list.
 
 ## Mismatches
 
-Where the PDF and the form disagree, or one exists without the other. This section should be empty; when
+Where the PDF and the analysis disagree, or one exists without the other. This section should be empty; when
 it is not, it is the first thing to fix, because every downstream count is wrong until it is.
 
 | Paper | Problem | Found |

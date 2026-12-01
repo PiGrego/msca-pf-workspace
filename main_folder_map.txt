@@ -21,6 +21,7 @@ NAMING CONVENTION: date prefixes YYYY-MM(-DD), day omitted when unnecessary; keb
 ───────────────────────────────────────────────────────────────────
 
 ├── START-HERE.md         ← [LIVE] ★ THE ENTRY POINT — first action, for a person and for Claude
+├── README.md             ← What this is and how to start; the GitHub front page
 ├── main_folder_map.txt   ← [LIVE] This file
 ├── CLAUDE.md             ← [LIVE] Claude's operational brief, auto-loaded every session
 ├── help.md               ← [LIVE] Human quick-ref: trigger phrases, model routing, skills
@@ -29,7 +30,7 @@ NAMING CONVENTION: date prefixes YYYY-MM(-DD), day omitted when unnecessary; keb
 ├── PLACEHOLDERS.md       ← [LIVE] The thirteen placeholder tokens and where each appears
 ├── LICENSE · .gitignore · .gitattributes ← CC BY 4.0, what git ignores, line endings
 │
-├── .claude/skills/       ← The eight tools, one folder each. Hidden folder; README lists them
+├── .claude/skills/       ← The nine tools, one folder each. Hidden folder; README lists them
 ├── claude-system/        ← How Claude behaves: the three homes, working conventions,
 │                           the memory taxonomy
 │
@@ -37,7 +38,7 @@ NAMING CONVENTION: date prefixes YYYY-MM(-DD), day omitted when unnecessary; keb
 │   ├── next-session.md         ← [LIVE] ★ START HERE — single source of "now"
 │   ├── gantt.html              ← [LIVE] Live Gantt, open in a browser
 │   ├── TO-PROMPT.txt           ← [LIVE] Async scratchpad; empty means nothing queued
-│   ├── project-brain.md/.html  ← [LIVE] Flow map: what feeds and blocks what (topology only)
+│   ├── project-brain.html      ← [LIVE] Flow map: what feeds and blocks what (topology only)
 │   ├── chat-exports/           ← [LIVE] Exported old chats awaiting reconciliation
 │   ├── logs-and-records/       ← [LIVE-APPEND] Records you consult, never act from
 │   └── metacognition-reports/  ← [LIVE-APPEND] One report per metacognition run

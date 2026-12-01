@@ -1,35 +1,61 @@
 ---
 name: literature
-description: "The state-of-the-art routine for this proposal, in three modes: scan (find new papers), analyse (turn one PDF into a form and an index row), select (choose key papers for the citation backbone). Use on \"literature scan\", \"analyse this paper\", \"select key papers\", \"state of the art\"."
+description: "The state-of-the-art routine for this proposal, from a PDF to a sentence you can defend: frame, scan, intake, read (light or deep), select, audit. Use on \"literature scan\", \"read this paper\", \"analyse this PDF\", \"select key papers\", \"check my citations\", \"state of the art\"."
 ---
 
 # literature
 
 ```
 Available:    from setup ladder step 6
-Runs:         on request
-Exit check:   the mode that ran is named first in the reply, and its own exit check is reported
+Runs:         on request; scan also as a weekly scheduled task
+Reads:        CLAUDE.md · 04-literature/literature-profile.md · then one mode file, never all of them
+Writes:       what the mode names, under 04-literature/ and nowhere else
+Exit check:   the reply opens with the mode that ran, and closes with that mode's own exit check
 ```
 
-Three modes, one chain: **paper → form → index row → backbone** (`04-literature/README.md` says why).
-Pick the mode from the request. If it names none, show this table with counts measured now — papers in
-`04-literature/*/pdf/` without a form, rows pending in `04-literature/index/*.csv`, the date of the last
-scan block — and ask.
+**paper → analysis → index row → backbone.** A paper in `corpus-*/pdf/` becomes one analysis in
+`corpus-*/analysis/`, one row in `index/`, and, if it earns it, one line in `key-papers-and-prior-art.md`.
 
-| Mode | Say | Load |
-|---|---|---|
-| **scan** | "literature scan" | `scan.md`, beside this file |
-| **analyse** | "analyse *this PDF*" | `04-literature/analysis-form-seed.md`, or the corpus's own clone of it |
-| **select** | "select key papers" | `select.md`, beside this file |
+## Pick the mode
 
-Load the one file the mode names, never all three.
+If the request names one, run it. If not, show this table with counts measured now (PDFs without an
+analysis, index rows `pending`, the date of the last scan block) and ask.
 
-**First run.** If `04-literature/scan-profile.md` still has empty fields, fill it with the researcher before
-anything else. Both scans read it, and neither guesses.
+| Mode | Say | Does | Load | Tier |
+|---|---|---|---|---|
+| **frame** | "set up the literature" | fills or changes the profile, with the researcher | — | largest |
+| **scan** | "literature scan" | new papers since the last scan; citation chasing on request | `references/scan.md` | mid |
+| **intake** | "file these PDFs" | names and files PDFs, proposes their index rows | — | mid |
+| **read light** | "read *paper*" | the main parts, every table and caption | `references/read.md` | mid |
+| **read deep** | "deep-read *paper*" | every page, citation-grade | `references/read.md` | largest |
+| **select** | "select key papers" | proposes what enters the backbone, what to read next, what to drop | `references/select.md` | mid |
+| **audit** | "check my citations" | every citation of a draft against its analysis | `references/audit.md` | mid |
 
-**Analyse, in four lines.** One paper per conversation. Read the PDF in full. Follow the form's two-step
-protocol: draft in chat, stop for revisions, then write it. The index row goes in the same turn as the
-form — a form with no row is invisible.
+**frame.** Fill `literature-profile.md` from the researcher's own documents, quoting them; nothing invented.
+The framing, the priority axis and the themes come first: every other mode stops if they are empty. When
+one of those three, or the relevance scale, changes, raise `profile-version` by one and list the analyses
+written under an older version. They are stale until re-read against the new profile, the most important
+first. Do not ask for the claims here: they go in `claims.md`, when the researcher states them.
 
-**Hard rules, every mode.** Never invent a paper, quote, page number, rating or identifier. Ratings, themes
-and promotions are the researcher's decisions: propose them numbered, record them only on an answer.
+**intake.** For each PDF the researcher dropped in a `corpus-*/pdf/` folder: read the title page, propose
+the name `YYYY - Authors - Title.pdf` and the index row (theme, priority, next reading), numbered. Rename
+nothing and write no row before the answer.
+
+## Rules for every mode
+
+- **Decisions are the researcher's**: theme, priority, rating, status, what to read next, what is out of
+  scope. Propose them numbered in chat ("1 ok, 2 no, 3 T4" is a full answer) and record only what was
+  answered. Relevance (H, M, L by the profile's scale) is Claude's.
+- **One paper, one context.** Two readings in one context leak into each other. Where the session can start
+  subagents, give each paper its own, at most five at a time; where it cannot, one paper per conversation.
+- **No reading sees the hypothesis.** `claims.md` is opened by *audit* only, so that no analysis is bent
+  towards what the proposal hopes is true.
+- **Every number carries its page and a verbatim quote, in the same cell**: `"…" (p. 4)`. `p. 4` is the PDF
+  page; `p. 4/514` when the printed page differs. A value read by eye is `(read from Fig. 3, p. 5)`. A value
+  Claude computed is `[derived]`, with the arithmetic.
+- **Whose number is it?** Measured in this paper, or cited from another? A cited number is credited to the
+  paper that measured it. Before a limitation becomes a gap, look for later work that closed it.
+- **Never** invent a paper, quote, page, number or identifier; fill anything from memory or from the
+  abstract alone; delete a file. An analysis is corrected in place, with one `history` line.
+- **The routine checks facts. It cannot tell what matters, and a missing paper raises no error.** The
+  researcher reading the paper is the relevance check: when they have, ask what the analysis missed.

@@ -18,10 +18,11 @@ Each is a skill in `.claude/skills/<name>/SKILL.md`. **If this session does not 
 | "end of day" · "wrap up" · "for today we are done" | `end-of-day` |
 | "run the queue" | `to-prompt` |
 | "CORDIS scan" · "who is funded on this" | `cordis-scan` |
-| "literature scan" · "analyse this paper" · "select key papers" | `literature` |
+| "literature scan" · "read this paper" · "select key papers" · "check my citations" | `literature` |
+| "check this draft" · "verify the claims" · "is this supported" | `check-draft` |
 | "mock panel" · "how would this score" | `mock-panel` |
 | "audit the workspace" | `metacognition` |
-| before any prose is written or edited | `anti-ai-voice` |
+| before any prose is written or edited | `wr-ai-ting` |
 
 ## Context
 
@@ -49,6 +50,23 @@ The `start` skill fills these by interview, at ladder step 1. Until then they ar
 - **Live subsystems:** `(not yet)` — which of the shell's machinery is actually running this phase.
 - **Next phase change:** `(not yet)` — the event or date that ends this phase, and what stops being live when it does.
 
+## Close contract
+
+*Which file fills each slot of the `end-of-day` and `metacognition` skills. A missing line is a skipped step.*
+
+```
+state:        Progress/next-session.md
+session-log:  Progress/logs-and-records/chats-log.md      # the first reply of a new chat appends its row
+decisions:    Progress/logs-and-records/iteration-log.md
+failure-log:  Progress/logs-and-records/failure-archive.md
+maps:         main_folder_map.txt + NN_folder_map.txt
+renames:      Progress/logs-and-records/retired-terms.md
+views:        Progress/gantt.html, Progress/project-brain.html   # data blocks only
+memory:       the memory tools, or claude-system/memory/
+driver:       the call deadline, in the Context block
+priority:     the critical path by Excellence 50 / Impact 30 / Implementation 20; nearest hard deadline breaks ties
+```
+
 ## Folder structure
 
 `main_folder_map.txt` owns it — one line per folder plus where to start, and it is the canonical home for the state-tag legend and the naming convention. Not restated here; a second copy is a second thing to keep true.
@@ -58,9 +76,9 @@ The `start` skill fills these by interview, at ladder step 1. Until then they ar
 **Four mandatory loads before writing or editing ANY proposal prose, and Claude says in chat that they have been loaded, every time.** The shell ships with two of them; add the other two when they exist.
 
 1. `06-msca-kit/vademecum-1-drafting.md` — what each B1 field must contain and how it must read.
-2. The `anti-ai-voice` skill — catches the machine-voice patterns a normal pass leaves behind. **Proposal prose is formal:** its defaults on contractions, "I/you", short paragraphs and casual tone do not apply there; its vocabulary and sentence-pattern rules do.
+2. The `wr-ai-ting` skill — catches the machine-voice patterns a normal pass leaves behind, in the register of the text.
 3. *Add your drafting brief here when you write one* — the single home for prose taste and settled facts, in `05-drafts/B1_proposal/section-preparation/`.
-4. *Add your citation backbone here when you build one* — `04-literature/key-papers-and-prior-art.md`. Two obligations ride with it: read the analysis forms behind a paragraph's own citations before proposing changes to it, and update the backbone in the same turn when a paper's role changes.
+4. *Add your citation backbone here when you build one* — `04-literature/key-papers-and-prior-art.md`. Two obligations ride with it: read the analyses behind a paragraph's own citations before proposing changes to it, and update the backbone in the same turn when a paper's role changes.
 
 **Model routing — one line before any non-trivial task: which tier it needs, and why.** Largest model: novel judgment, strategic trade-offs, drafting §1 Excellence, host and fellowship-type decisions, state-of-the-art synthesis, red-team review. Mid tier: drafting iterations once the structure is set, emails, database searches, copy-editing, tables, summaries. Smallest: bulk reformatting, renames, lookups. Flagging a lower tier means handing the task off — into `Progress/TO-PROMPT.txt`, as a self-contained brief — not proceeding anyway; the exception is a fix small enough that queueing costs more than doing.
 
@@ -90,7 +108,7 @@ File conventions:
 
 - Markdown for all text content.
 - Descriptive names: `email-to-host-first-contact.md`, not `email1.md`.
-- Overwrite in place — no v2/v3 clutter. Proposal drafts are the exception and are versioned.
+- Overwrite in place — no v2/v3 clutter. Two exceptions: proposal drafts are versioned, and anything actually sent is kept as the record, marked sent.
 - Date feedback files: `supervisor-comments-YYYY-MM-DD.md`.
 - Every file created or modified using external sources ends with a References/Sources section.
 - The disk copy is authoritative: anything the researcher deleted there is a decision — when rebuilding an edit on a fresh copy, never re-add it.

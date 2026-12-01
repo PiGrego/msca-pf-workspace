@@ -6,11 +6,12 @@ has the reading list in one place; always prefer the publisher's current edition
 
 *Are you a rights holder and want a file removed? Open an issue and it will be taken out.*
 
-## The writing skill
+## Part of the writing skill
 
-`.claude/skills/anti-ai-voice/SKILL.md` contains substantial text from
+Part of the word-replacement table in `.claude/skills/wr-ai-ting/SKILL.md` follows
 [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing), © 2026 Conor Bronsdon, MIT licence.
-The notice is in the `LICENSE` file beside it.
+The notice is beside it, in `LICENSE-avoid-ai-writing`. The word frequencies in its references are computed
+from the public counts of Kobak et al. 2025.
 
 ## The 56 documents under `06-msca-kit/`
 

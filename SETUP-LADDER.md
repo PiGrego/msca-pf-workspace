@@ -9,7 +9,7 @@ workspace fills with tools nobody runs.
 **How you use it.** Tick a box when a step is done, or let Claude tick it. The order is plausible, not
 tested — your project may need the host before the idea. Say when you reorder and Claude follows your
 order. `[you]` is yours alone; `[together]` is where your judgment and Claude's processing both matter.
-Nothing here is Claude's alone: mounting a workspace is a series of decisions, not a build.
+No step is Claude's alone, because every step is a decision.
 
 There is nothing to install: every tool is a skill already in `.claude/skills/`. A step says when a tool
 *starts being useful*. If a skill's own `Available:` line ever disagrees with this page, this page wins.
@@ -31,21 +31,21 @@ There is nothing to install: every tool is a skill already in `.claude/skills/`.
   evidence. Then `02-project/`, the idea in your own words. · **[together]**
 
 - [ ] **5 · Start the host track.** Open `03-host-and-network/` when a host conversation begins, fill the
-  CORDIS half of `04-literature/scan-profile.md`, and run `/cordis-scan`. · **[together]**
+  CORDIS lists of `04-literature/literature-profile.md`, and run `/cordis-scan`. · **[together]**
 
-- [ ] **6 · Start the literature.** Fill the rest of `04-literature/scan-profile.md`, clone
-  `04-literature/analysis-form-seed.md` into one variant per corpus, then use `/literature` to scan,
-  analyse and select. · **[together]** · Unlocks the citation backbone.
+- [ ] **6 · Start the literature.** Run `/literature` and choose *frame*: Claude fills the profile with you.
+  Then scan, read, and select the papers that carry the argument. ·
+  **[together]** · Unlocks the citation backbone.
 
 - [ ] **7 · Turn on the audit.** Run `/metacognition` once three folders are live and there is something
   for it to find. · **[together]**
 
 - [ ] **8 · Start drafting.** Open `05-drafts/` with vademecum-1 beside you. Write your own drafting
   brief in `05-drafts/B1_proposal/section-preparation/` and add it to the mandatory-load list in
-  `CLAUDE.md`. · **[together]**
+  `CLAUDE.md`. Run `/check-draft` on each section as it stabilises: is it true? · **[together]**
 
-- [ ] **9 · Test the draft.** Run `/mock-panel` once a full B1 draft exists, and the vademecum-2
-  self-review before anyone outside sees it. · **[together]**
+- [ ] **9 · Test the draft.** Run `/mock-panel` once a full B1 draft exists: how does it score? Then the
+  vademecum-2 self-review, before anyone outside sees it. · **[together]**
 
 - [ ] **10 · Submit.** Work the vademecum-3 checklist, then archive the workspace state so the next
   call starts from a record rather than a memory. · **[you]**

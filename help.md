@@ -18,7 +18,8 @@
 | **"Start"** / **"Next ladder step"** / **"What do I do now"** | `/start` — sets up a fresh copy, then serves one step at a time |
 | **"Run the queue"** | `/to-prompt` — executes what is cleared in `Progress/TO-PROMPT.txt` |
 | **"CORDIS scan"** | `/cordis-scan` — funded projects, their publications, host calls |
-| **"Literature scan"** / **"analyse this paper"** / **"select key papers"** | `/literature` — the state-of-the-art routine |
+| **"Literature scan"** / **"read this paper"** / **"select key papers"** / **"check my citations"** | `/literature` — the state-of-the-art routine |
+| **"Check this draft"** / **"verify the claims"** | `/check-draft` — every number and claim against its source, one section at a time |
 | **"Mock panel"** | `/mock-panel` — five evaluators, a consensus score, ten fixes |
 | **"Audit the workspace"** | `/metacognition` — what drifted, what to prune |
 
@@ -34,14 +35,14 @@
 
 | Skill | When |
 |---|---|
-| the eight in `.claude/skills/` | The commands above, plus `anti-ai-voice`: any writing — B1 prose, emails, cover letters. Loads automatically before draft prose (`CLAUDE.md` backstop) |
+| the nine in `.claude/skills/` | The commands above, plus `wr-ai-ting`: any writing — B1 prose, emails, cover letters. Loads automatically before draft prose (`CLAUDE.md` backstop) |
 | `docx` | The final Part B1 `.docx` for submission |
 | `pptx` | Supervisor and NCP meeting decks |
 | `xlsx` | Budget tables, publication lists |
 | `pdf` | Reading handbooks, merging reference PDFs |
 | `skill-creator` | Creating or modifying a skill of your own |
 
-The eight ship in this repository and load when you open the folder in Claude Code. If a command is not
+The nine ship in this repository and load when you open the folder in Claude Code. If a command is not
 recognised — in Cowork, for instance — say the phrase instead: `CLAUDE.md` tells Claude which file to read.
 The rest are the standard Anthropic skills, enabled in your own settings.
 

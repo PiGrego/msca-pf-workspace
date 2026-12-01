@@ -8,7 +8,7 @@ description: "Scan CORDIS for funded projects close to this proposal, track what
 ```
 Available:    from setup ladder step 5
 Runs:         on request, or as a weekly scheduled task
-Reads:        CLAUDE.md · 04-literature/scan-profile.md · the newest 03-host-and-network/cordis-scans/cordis-scan-*.md
+Reads:        CLAUDE.md · 04-literature/literature-profile.md · the newest 03-host-and-network/cordis-scans/cordis-scan-*.md
 Writes:       03-host-and-network/cordis-scans/cordis-scan-<YYYY-MM-DD>.md — but ONLY when at least one
               section has something new
 Exit check:   every project listed is absent from the previous scan file, and every publication hit is
@@ -19,7 +19,7 @@ Exit check:   every project listed is absent from the previous scan file, and ev
 
 Run a weekly brief of about one and a half pages for the researcher's MSCA-PF proposal, on the topic and panel in `CLAUDE.md`'s Context block. Three sections. No programme updates, no adjacent intelligence, no institution sweeps.
 
-**Research idea and lists.** They live in `04-literature/scan-profile.md`. If its framing is empty, stop and
+**Research idea and lists.** They live in `04-literature/literature-profile.md`. If its framing is empty, stop and
 fill it with the researcher first: a scan running on no framing, or a superseded one, is blind to the
 thread that has become the lead.
 
@@ -41,7 +41,7 @@ fact sheets."*
 Include a project only if it matches at least one of your INCLUDE bullets — write them narrow, one per
 axis of your novelty claim, and add a bullet whenever the claim gains an axis. Write an EXCLUDE list too,
 as a hard filter: the neighbouring fields that keep surfacing and never matter. Both lists live in the
-scan profile, and both are the researcher's to change.
+literature profile, and both are the researcher's to change.
 
 Compare hits against the most recent scan file. **List only projects new to the series.** If none, this
 section counts as empty; add no diagnostic commentary. Table: *acronym | identifier | scheme | link |
@@ -51,7 +51,7 @@ write "unknown".
 ## §B — Publication radar, tracked projects only
 
 **Purpose: monitor what the known project corpus is actually producing.** This is not a general
-literature sweep; that is the literature scan's job. The tracked-project list is in the scan profile; propose
+literature sweep; that is the literature scan's job. The tracked-project list is in the literature profile; propose
 additions as §A finds new entries.
 
 Search by project acronym and by known investigator names, **never by topic keywords alone**. Include a

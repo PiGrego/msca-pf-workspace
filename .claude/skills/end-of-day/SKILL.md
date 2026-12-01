@@ -1,81 +1,109 @@
 ---
 name: end-of-day
-description: "Close a work session in this MSCA-PF workspace: sync folder maps, Gantt, logs, memory and the next-session panel, then report three lines. Use on \"end of day\", \"for today we are done\", \"wrap up\", \"call it a day\"."
+description: "Close a work session in this MSCA-PF workspace: session and failure logs, folder maps, memory, the next-session panel, the Gantt and the flow map, and a checkpoint in chat. Use on \"end of day\", \"wrap up\", \"for today we are done\", \"call it a day\", or any clear session-ending signal."
 ---
 
 # end-of-day
 
 ```
 Available:    from setup ladder step 3
-Runs:         manually, and on any end-of-session phrase — "for today we are done", "end of day",
-              "wrap up", "call it a day"
-Reads:        CLAUDE.md · Progress/next-session.md · head of Progress/logs-and-records/iteration-log.md
-Writes:       the folder maps · Progress/gantt.html · iteration-log.md · retired-terms.md ·
-              failure-archive.md · memory · Progress/next-session.md
+Runs:         on any end-of-session phrase
+Reads:        CLAUDE.md, including its Close contract · Progress/next-session.md · tail of the session log
+Writes:       the files the Close contract names, and no others
 Exit check:   next-session.md's top panel holds exactly ONE committed action, and every folder changed
               this session has a map whose entries match its disk contents. Report both, measured.
 ```
 
----
+Close a work session. This skill holds the procedure; the Close contract in `CLAUDE.md` holds the names.
 
-You are running the end-of-day ritual in the researcher's MSCA-PF workspace: an end-of-session **sync
-and checkpoint**. Execute fully and autonomously — do not ask permission, make reasonable choices, report
-in chat at the end. **Write no checkpoint file**; the Gantt, `Progress/next-session.md` and `Progress/project-brain.md`
-already carry state, and the checkpoint is a chat report.
+Run it fully and autonomously. Do not ask for permission, make the reasonable choice, name the choice, and report once at the end.
 
-**Load first:** `CLAUDE.md`, `Progress/next-session.md`, and the newest entry of the iteration log.
+## Writes no new file
+
+Every file this ritual touches already exists and is named in the contract below. The close produces no checkpoint file, no dated summary, no report file. **The report is the chat message.**
+
+## 0 — Resolve the contract
+
+Read `CLAUDE.md` first. Its **Close contract** declares which file fills each slot. A slot with no file is a **skipped step**, named as skipped in the final report. Never invent a file to fill a slot, and never guess a path.
+
+| Slot | What it holds | Common name |
+|---|---|---|
+| rules | stable facts and rules, auto-loaded | `CLAUDE.md` |
+| state | the single source of "now", rewritten each close | `Progress/next-session.md` |
+| session log | one row per session, append-only | `Progress/logs-and-records/chats-log.md` |
+| decisions | decisions and changes of direction, newest first, append-only, each with its author | `Progress/logs-and-records/iteration-log.md` |
+| failure log | what went wrong, the fix, whether it held | `Progress/logs-and-records/failure-archive.md` |
+| maps | tree + one-line purpose per entry | `main_folder_map.txt`, `NN_folder_map.txt` |
+| renames | old name → new name, date, `watch` | `Progress/logs-and-records/retired-terms.md` |
+| views | pages drawn from the state file; only their data blocks change | declared in rules |
+| memory | what survives reorganization | the memory tools, or `claude-system/memory/` |
+| driver | the date or milestone the project is steered by | declared in rules |
+| priority | how to pick the one committed action | declared in rules |
+
+If the workspace declares none of this, the ritual is one step: say in chat that it has no close contract, and stop.
 
 ## Steps, in order
 
-1. **Detect this session's changes** since the last logged ritual: new files, decisions, feedback,
-   anything memory-worthy. Flag what is not yet persisted.
+Order matters. Failures come before state, because a failure changes what the next session should do. Views come after state, because they are drawn from it. Maps come last, because every step before them can move a file.
 
-2. **Update the folder maps.** For each changed folder, compare disk contents *and* the map's own header
-   self-name against the map — this catches files added or renamed outside a tracked session, phantom
-   entries, and a map still calling itself by its pre-rename name. Read before editing to confirm.
-   Follow the map rule in `CLAUDE.md`: tree, one-line purposes, state tags, nothing else. Migration
-   archaeology goes to the iteration log.
+**1 — Load.** Read rules, state, and the tail of the session log. Say in chat which were read.
 
-   **Rename protocol.** If anything was renamed, moved or reclassified — a file, a folder, or a *term* —
-   grep the old name across **both the workspace and memory**, fix every hit this session, and append a
-   row to `Progress/logs-and-records/retired-terms.md` (old → new, today, `watch`). **Memory is the half a workspace-scoped sweep
-   misses, and it is not optional.**
+**2 — Scope.** List what *this* session changed: files created, renamed, moved, deleted; decisions taken; questions opened and closed; anything decided but not yet written down. The last closed row in the session log is the boundary — only work after it is in scope.
 
-3. **Tick the Gantt:** completed tasks, advanced statuses.
+**3 — Session row.** If the session log has no open row for this session, write it now **and** record the missing row as a failure in step 4. A log written only at the close loses every session that ends abruptly, which is most of them.
 
-4. **Append to the iteration log**: this session's decisions, feedback and directional changes. Newest
-   first, append-only. A correction goes *above* the entry it corrects, never over it.
+**4 — Decisions and failures.** Append this session's decisions to the decisions log, newest first, each with its author tag; a correction goes above the entry it corrects, never over it. Then append this session's failures to the failure log in its own row format, including the ones caught and corrected in the same session. Catching one is luck; the log is what turns luck into process. Read the log before proposing any new rule: if a failure of that shape is already there, the question is not what rule to add, it is why the existing fix did not hold.
 
-5. **Update `CLAUDE.md`** only if a procedural rule changed, `help.md` only if a trigger phrase, workflow
-   or skill changed. If neither did, say so.
+**5 — Memory.** File only what survives reorganization: preferences, why a decision was made, who to ask for what, durable relationships. Test every line — *would renaming a folder make this wrong?* If yes, it belongs in a map, not in memory. Convert relative dates to absolute. Light consolidation only; flag it in the report if memory feels overgrown. A method (steps, checks, a document format, how a kind of task runs) is not memory: propose the edit to the skill that covers it, or a new skill, and name it in the report.
 
-6. **Update memory.** Right file, not a duplicate; relative dates converted to absolute; index in sync.
-   Memory carries only what survives a reorganisation — preferences, reasons, relationships. Anything a
-   file-move can break belongs in a folder map. Light consolidation only.
+**6 — Rules.** Update the rules file only if a procedural rule actually changed this session. If nothing changed, say so. A rule already carried somewhere else is not added here: one rule, one home, because the stale copy is the one that gets enforced.
 
-7. **Refresh the memory mirror** into `Archive/m_memory/`, if you keep one.
+**7 — State.** Rewrite the state file in two layers.
 
-8. **Rewrite `Progress/next-session.md`, two layers.** **(a) The top panel — the point of the whole ritual.**
-   Rewritten every run, about fifteen lines: *where you left off* · *you committed to* — **ONE action,
-   imperative, with a pre-chewed first physical step ("open a chat and say X", never "think about Y") and
-   a time-box; no menus, no second option** · one suggestion, only if useful · a deadlines table, hard
-   dates only, nearest first, bold within two weeks · open `[you]` items. Choose the action by critical
-   path — 50/30/20 — with the nearest deadline breaking ties. Keep the fold line: density below it, never
-   above. **(b) Below the fold**, the state-restore: active task and sub-items ticked, milestone
-   days-away recomputed. **(c) Open questions are a MIRROR** refreshed *from* the register that owns them;
-   if the two diverge, that file wins.
+*(a) The panel at the very top.* This is the one output that matters, because it is read cold, alone, days later. Hard cap about 15 lines. Exactly these parts:
 
-9. **Add this session's failures** to `Progress/logs-and-records/failure-archive.md`, including any caught and corrected within the
-   session — the catch was luck, not process.
+- **Where you left off** — one line.
+- **You committed to** — ONE action, imperative, carrying a pre-chewed first physical step ("open a chat and say X", never "think about Y") and a time-box. No menu. No second option.
+- **Next, probably** — at most one line, and only if it is genuinely useful.
+- **Deadlines** — a table, at most 6 rows, hard dates only, nearest first, bold anything inside two weeks.
+- **Open [you]** — one line.
 
-10. **Close in chat:** three lines — done · what moved on the critical path · what to do first next time.
-    Then the checkpoint: done · not done or blocked, or "—" · the next micro-deadline, one task sized to a
-    single work block with a one-line "done when" that **matches** step 8a's committed action. Flag any
-    milestone within two weeks, and name any step that needed no update, so it is visible it was checked.
+Pick the committed action by the workspace's declared priority rule; the nearest hard deadline breaks ties. Keep the fold line below the panel intact — density lives below it, never above it.
+
+*(b) Below the fold.* The state restore: remove what closed — the session log already records it, so the state file keeps only what is open. Name each open item by a short title, never a number, and group the items by what they serve. Advance the active task. Recompute every days-away figure from today’s date.
+
+*(c) Open questions here are a MIRROR, not the source.* Their home is the live artifact where they are used. Refresh the copy from those artifacts, mark it as a mirror, and when the two disagree the live artifact wins.
+
+**8 — Views.** If the contract has a `views` slot, refresh each listed page from the state file you just wrote: the as-of date where the page has one, what closed, dates that moved, rows or nodes added or retired. Change the page's data block only — never its code, layout or styles. The state file wins wherever the two disagree. Do not invent a date. A date the state file does not carry stays as it was. A row that needs a date the state file does not carry is not added; the report names it. Confirm the edit: the block parses (evaluate it in a script runtime when one is available, else re-read it), no edge or predecessor points at a retired id, and the file still ends with its closing tags. Name in the report which pages were refreshed.
+
+**9 — Maps.** For every folder that changed, run a disk-against-map pass. Compare the actual contents, and compare the map's own header against its own name — a renamed map often still calls itself by the old one. Read-confirm each candidate mismatch before editing. Then update that map, and the top-level map if the folder-level picture changed.
+
+A map is the file tree, one line of purpose per entry, and state tags. Nothing else. No status words (*pending, draft v2, TODO, not yet sent*), no bare dates, no key-facts, workflow, scoring or versioning blocks, no migration history. Each of those has one home elsewhere: rules → the rules file · status → the state file · how a record is structured → that record's own README · what changed → the session log.
+
+Never write a map from an inventory, a seed record, or an earlier map. Write it from the disk. A map built from a representation of the workspace instead of the workspace is the same failure as a number read off a rendering instead of out of the file that produced it.
+
+**10 — Rename protocol.** If this session renamed, moved, or reclassified anything — a file, a folder, or a term:
+
+1. grep the OLD name across the workspace **and** across memory. Memory is the half a workspace-scoped sweep misses, and it is not optional.
+2. fix every hit in this same session.
+3. add a row to the renames register: old → new, today's date, `watch`.
+
+**11 — Close in chat.** If the session started with stated objectives, report each first: ✅ hit · ⬜ missed (reason, carried to the state file) · ➕ unplanned. Then three lines: what was done · what moved on the critical path · what to do first next session. Then the checkpoint:
+
+- **Done** — 1 to 3 lines.
+- **Not done / blocked** — 1 to 3 lines, or "—".
+- **Next** — ONE task, sized to the next working block, with a one-line *done when*. It must be the same action as "You committed to".
+- A flag if a milestone falls inside two weeks.
+
+Name any step that needed no update, so a skip reads as a check rather than as an omission.
+
+Last: fill the session log row's close columns and set its status.
 
 ## Constraints
 
-Autonomous — do not wait for input. Never send an email or take an irreversible external action. Never
-invent a citation, URL or date; unverifiable facts take `[unverified]`. Deletes and moves are the
-researcher's manual act: propose, never execute. Tag every action `[you]` / `[claude → tier]` /
-`[together]`.
+- Autonomous. Do not wait for input.
+- The close is a judgement pass over what the day meant. It runs in the researcher's own chat, never queued for another run (`Progress/TO-PROMPT.txt`) and never handed to a cheaper model. If a session ends with the records unsynced, say so and leave it for the researcher.
+- Deletes and moves are the researcher's act: propose, never execute.
+- No irreversible external action: no mail, no submission, no deletion outside the workspace.
+- Never invent a date, a citation, a URL or a count. Anything unchecked is tagged `[unverified]`; any number not measured is tagged `[estimate]`.
+- Follow the workspace's own naming and tone conventions, not this file's.

@@ -26,13 +26,15 @@ The rule or the fact. Then Why: and How to apply:. Link others as [[name]].
 `MEMORY.md` is an **index, not a memory**: one line per file, under about 150 characters, no bodies and
 no frontmatter.
 
-## The four tests, before anything is written
+## The six tests, before anything is written
 
 1. **Name the future answer it would change.** If you cannot, do not write it.
 2. **It must not copy something already loaded every session.** A second copy of `CLAUDE.md` is a second
    thing to keep true.
 3. **It must not be a quantity.** Counts go stale on their own and nobody notices.
 4. **It must not be a decision about the contents of a file.** That belongs with the file.
+5. **It must not be a personal detail about someone else**, unless a future answer needs it.
+6. **It must not be a method.** Steps, checks and formats belong in the skill that runs them.
 
 Two more rules earn their place. **Write state, never events** — "the host is locked" survives; "we met
 on Tuesday" belongs in the iteration log. And **anything a file-move can break — a path, a folder name,

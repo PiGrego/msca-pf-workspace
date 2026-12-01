@@ -22,8 +22,8 @@ you are eligible. Twenty minutes. If `/start` is not recognised, say *"start"*.
 close. Claude remembers where you were. Do not mount everything at once: each step turns on the piece the
 project needs at that phase.
 
-**The eligibility check comes first for a reason.** The mobility rule and the experience cap can end an
-application, and the hour spent on them is the highest-value hour in this repository.
+**Eligibility comes first** because the mobility rule and the experience cap can end an application. Checking
+them costs an hour.
 
 When you need to know **what to say to Claude** → `help.md`. **Where something lives** →
 `main_folder_map.txt`. **Which document to download, and when it goes stale** → `06-msca-kit/README.md`.
