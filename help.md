@@ -8,9 +8,7 @@
 
 | Say | What happens |
 |---|---|
-| **"Session objectives: [X], [Y]"** | Tracked session mode — Claude checks the objectives against the Gantt, estimates time, flags drift |
 | **"For today we are done"** / **"wrap up"** / **"end of day"** | `/end-of-day`: folder maps, Gantt, iteration log, memory and `Progress/next-session.md` are synced; you get a three-line summary |
-| **"What should I be doing this week?"** | Prioritised task list from the Gantt, the records and deadline proximity |
 | **"Remember [X]"** / **"Forget [X]"** | Forces a memory write or removal |
 | **"Ignore memory"** | This turn proceeds without stored context |
 | **"Red-team this as an MSCA evaluator"** | Hostile review scored 0–5 per criterion, run from `06-msca-kit/vademecum-2-evaluation.md` Ch. 4 |
@@ -36,7 +34,7 @@
 | Skill | When |
 |---|---|
 | the nine in `.claude/skills/` | The commands above, plus `wr-ai-ting`: any writing — B1 prose, emails, cover letters. Loads automatically before draft prose (`CLAUDE.md` backstop) |
-| `docx` | The final Part B1 `.docx` for submission |
+| `docx` | The final Part B1 `.docx`, only when you ask for it by name |
 | `pptx` | Supervisor and NCP meeting decks |
 | `xlsx` | Budget tables, publication lists |
 | `pdf` | Reading handbooks, merging reference PDFs |
@@ -58,6 +56,6 @@ Each of these is stable across calls, which is why it is here rather than in a d
 - **Part B1:** 10 pages, hard cap. Excellence 50% · Impact 30% · Implementation 20%. *Verify against the current Work Programme.*
 - **Scoring:** 0–5 per criterion. Threshold 3/5 on each criterion and ≥70% overall. *Verify against the current Work Programme.*
 - **Fellowship types:** European — 12–24 months at a host in the EU or an associated country. Global — 12–24 months outgoing plus a 12-month return phase. *Verify against the current Work Programme.*
-- **Mobility rule:** you must not have resided or worked in the host country for more than 12 months in the 36 months before the deadline. *Verify against the current Work Programme.*
-- **Experience cap:** a maximum number of full-time-equivalent years of research experience after the PhD. *Verify the current figure against the Work Programme.*
-- **Resubmission:** a proposal scoring below the stated bar in one call may not be resubmitted to the next. *Verify the current bar against the Work Programme.*
+- **Mobility rule:** you must not have resided or carried out your main activity (work, studies) in the host country for more than 12 months in the 36 months immediately before the deadline. *Verify against the current Work Programme.*
+- **Experience cap:** at most 8 years of full-time-equivalent research experience from the PhD award to the deadline, less career breaks and the other deductions (2026–27). *Verify the current figure against the Work Programme.*
+- **Resubmission:** a proposal with the *same host and the same researcher* that scored below 80% may not be resubmitted the following year (2026–27). *Verify against the Work Programme.*

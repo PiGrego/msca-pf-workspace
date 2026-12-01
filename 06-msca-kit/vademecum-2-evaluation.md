@@ -28,7 +28,7 @@ the current Work Programme and evaluation form before you score anything against
 | 4 | Very good — addressed very well, a small number of shortcomings |
 | 5 | Excellent — all relevant aspects addressed successfully, shortcomings minor |
 
-One decimal place of resolution; half marks are normal in practice.
+One decimal place of resolution (evaluation form V2.2, 17 December 2025).
 
 **Two distinct causes of a 0 — keep them apart.** The scale folds together "the applicant failed to
 address the criterion" and "cannot be assessed for missing information". In a *finished* proposal these
@@ -64,12 +64,13 @@ remembered phrasing is a rubric you invented.
 
 - **Per-criterion threshold** on each of Excellence, Impact and Implementation.
 - **Overall funding threshold**, as a percentage.
-- **Resubmission bar** — a *different rule*: a proposal scoring below it in one call may not be
-  resubmitted to the next.
+- **Resubmission bar** — a *different rule*: a proposal with the same host organisation **and** the same
+  researcher that scored below 80% must not be resubmitted the following year (Work Programme 2026–27,
+  p. 80–81). A different host is not barred.
 
 Take the first two from the MSCA-specific Work Programme text, not from the generic annexes: the
-MSCA figure is the stricter one and it governs. The third is forward-looking — this year's score decides
-whether next year's application is allowed at all, which is why the working target for every review pass
+MSCA figure is the stricter one and it governs. The third is forward-looking — this year's score decides whether
+you may try again with the same host next year, which is why the working target for every review pass
 is the resubmission bar, not the funding threshold.
 
 Weighting (50/30/20) applies **to ranking, not to the pass/fail decision**. A proposal that clears every

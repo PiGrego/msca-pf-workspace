@@ -136,7 +136,7 @@ Routine work described as transformative. Applies with extra force in proposals 
 
 ### 8. Vague attribution and invented specifics
 
-"Experts believe", "studies show", "research suggests" with no source. Never invent numbers, citations, DOIs, dates, institutions, or material and process parameters. If a specific is missing, say it is missing.
+"Experts believe", "studies show", "research suggests" with no source. Never invent numbers, citations, DOIs, dates, institutions, or experimental parameters. If a specific is missing, say it is missing.
 
 ### 9. Participle-phrase padding
 
@@ -144,7 +144,7 @@ Routine work described as transformative. Applies with extra force in proposals 
 
 ### 10. Elegant variation
 
-Do not cycle synonyms to avoid repetition. The specimen is the specimen, not "the sample", then "the test article". Repeat the term.
+Do not cycle synonyms to avoid repetition. The specimen is the specimen, not "the sample", then "the unit". Repeat the term.
 
 ### 11. Summary paragraphs and generic conclusions
 

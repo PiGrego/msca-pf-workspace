@@ -9,7 +9,7 @@ description: "Close a work session in this MSCA-PF workspace: session and failur
 Available:    from setup ladder step 3
 Runs:         on any end-of-session phrase
 Reads:        CLAUDE.md, including its Close contract · Progress/next-session.md · tail of the session log
-Writes:       the files the Close contract names, and no others
+Writes:       The files the Close contract names, memory notes, the ladder
 Exit check:   next-session.md's top panel holds exactly ONE committed action, and every folder changed
               this session has a map whose entries match its disk contents. Report both, measured.
 ```
@@ -20,7 +20,7 @@ Run it fully and autonomously. Do not ask for permission, make the reasonable ch
 
 ## Writes no new file
 
-Every file this ritual touches already exists and is named in the contract below. The close produces no checkpoint file, no dated summary, no report file. **The report is the chat message.**
+Every file this ritual touches already exists and is named in the contract below, with two exceptions: a new memory note, and the box of the ladder step that this close completes. The close produces no checkpoint file, no dated summary, no report file. **The report is the chat message.**
 
 ## 0 — Resolve the contract
 
@@ -103,7 +103,7 @@ Last: fill the session log row's close columns and set its status.
 
 - Autonomous. Do not wait for input.
 - The close is a judgement pass over what the day meant. It runs in the researcher's own chat, never queued for another run (`Progress/TO-PROMPT.txt`) and never handed to a cheaper model. If a session ends with the records unsynced, say so and leave it for the researcher.
-- Deletes and moves are the researcher's act: propose, never execute.
+- Deletes and moves are the researcher's act: propose, never execute, except a move into `_to_delete/`, announced in chat.
 - No irreversible external action: no mail, no submission, no deletion outside the workspace.
 - Never invent a date, a citation, a URL or a count. Anything unchecked is tagged `[unverified]`; any number not measured is tagged `[estimate]`.
 - Follow the workspace's own naming and tone conventions, not this file's.

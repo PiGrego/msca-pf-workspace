@@ -26,9 +26,10 @@ path before starting. Re-run and answer with the path."* Do not fall back to any
 it, plus `CLAUDE.md` (obey it — in particular, **edit no draft file in this run**) and vademecum-2.
 
 **Step 1 — call-compliance report, before any evaluator writes.** Map the draft against the call's own
-Expected Outcomes and Scope text, copied verbatim by the researcher into
-`05-drafts/B1_mock-evaluation-panel/call-text.md`. If that file does not exist, ask for the text and stop. Do not fetch,
-reconstruct or extend that text; the items you paste in are the only ones to audit against. Output one
+Expected Outcomes and Scope text, read from the Postdoctoral Fellowships topic of
+the Work Programme in `06-msca-kit/programme-docs/`, page quoted, after checking that it is the researcher's
+call. If it is not there, ask for the text and stop. Do not reconstruct or extend it: its items are the only
+ones to audit against. Output one
 table, one row per outcome and scope item: *item | where the draft addresses it (section + page) | the
 evidence, quoted, max 15 words | verdict: covered / thin / absent / not applicable | if not covered, the
 single fix that closes it, naming the section.* **No row is "covered" without a quote from the draft.**
@@ -38,11 +39,11 @@ coverage. Close with at most eight lines: which outcomes the proposal carries as
 which it merely asserts, and the weakest link between the science and the call.
 
 **Step 2 — five independent reports.** Five evaluators, each writing a full individual report against the
-vademecum-2 rubric, scoring Excellence, Impact and Implementation 0–5 in half steps, each criterion with
+vademecum-2 rubric, scoring Excellence, Impact and Implementation 0–5 to one decimal, each criterion with
 strengths, weaknesses, and the mandatory "reasons for not scoring higher". Give each a distinct failure
 mode: a specialist in the draft's core technical claim, who attacks the method and every number and its
 source · a specialist in the application domain, who attacks the claims made about the object of
-study and the design of whatever validates them · a panel-appropriate evaluator on the ethics and translation framing · a process
+study and the design of whatever validates them · a panel-appropriate evaluator on ethics and on the impact claims · a process
 pedant on template compliance, criterion coverage, admissibility and page discipline · a hostile
 generalist reading fast with twenty proposals in the pile, scoring on clarity, credibility and whether
 the one-line story lands. **They write independently: no persona sees another's report.** All five read

@@ -6,7 +6,7 @@
 
 *Day-0 reading order and the first action of any session: `START-HERE.md`, "If you are Claude".*
 
-**If `SETUP-LADDER.md` still has an unchecked step, propose that step as the session's first task** — the `start` skill does it. The shell arrives empty on purpose; it is mounted one step at a time, and the ladder is the order. Steps may be skipped or reordered — say so when you do.
+**The `start` skill picks the session's first task**: an unsettled eligibility verdict, then the ⚡ NOW action of `Progress/next-session.md`, then the first unchecked step of `SETUP-LADDER.md`. The shell arrives empty on purpose; it is mounted one step at a time, and the ladder is the order. Steps may be skipped or reordered — say so when you do.
 
 ## Tools
 
@@ -33,7 +33,9 @@ The `start` skill fills these by interview, at ladder step 1. Until then they ar
 **Topic:** `{{TOPIC}}`
 **Fellowship:** `{{FELLOWSHIP-TYPE}}`, `{{DURATION}}` months
 **Host:** `{{HOST}}` — supervisor `{{SUPERVISOR}}`; co-supervisor `{{CO-SUPERVISOR}}` (delete if none)
-**Home institution:** `{{HOME-INSTITUTION}}` — and, if a mobility leg is planned, which of the Guide's categories it falls under (secondment, non-academic placement, short visit). The three are encoded differently in Part A and Part B2; vademecum-3 owns the distinction.
+**Home institution:** `{{HOME-INSTITUTION}}`
+**Mobility legs:** if any is planned, which of the Guide's categories it falls under (secondment, non-academic placement, short visit). The three are encoded differently in Part A and Part B2; vademecum-3 owns the distinction.
+**Eligibility:** (not checked)
 **Panel:** `{{PANEL}}`
 **Call:** `{{CALL-ID}}` — deadline `{{DEADLINE}}` (verbatim from the Work Programme, not from a digest)
 **Repository:** `{{GITHUB-PROFILE}}`, if you keep this workspace under version control.
@@ -66,6 +68,8 @@ memory:       the memory tools, or claude-system/memory/
 driver:       the call deadline, in the Context block
 priority:     the critical path by Excellence 50 / Impact 30 / Implementation 20; nearest hard deadline breaks ties
 ```
+
+**Memory:** read `claude-system/memory/MEMORY.md` at the start of a session, if it lists anything.
 
 ## Folder structure
 

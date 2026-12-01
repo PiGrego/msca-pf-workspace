@@ -13,7 +13,7 @@ Part of the word-replacement table in `.claude/skills/wr-ai-ting/SKILL.md` follo
 The notice is beside it, in `LICENSE-avoid-ai-writing`. The word frequencies in its references are computed
 from the public counts of Kobak et al. 2025.
 
-## The 56 documents under `06-msca-kit/`
+## The 50 documents under `06-msca-kit/`
 
 **European Commission and its agencies** — most of the kit. Commission documents are reusable under
 Decision 2011/833/EU, by default as CC BY 4.0, unless a document says otherwise. Images, logos and
@@ -23,13 +23,17 @@ CC BY-NC-ND 4.0. Read each document's own notice.
 **Openly licensed by others** — *Ten simple rules* (Baumert et al., PLOS Computational Biology, CC BY) ·
 *Research data management practical guide* (Science Europe, CC BY 4.0).
 
-**No licence stated in the file** — the six MSCA-NET policy briefs · the Eurodoc transferable-skills report
-(two copies) · the EURAXESS career handbook · the UK REF impact examples · the ECSA ten principles of
+**No licence stated in the file** — the six MSCA-NET policy briefs · the Eurodoc transferable-skills report · the EURAXESS career handbook · the UK REF impact examples · the ECSA ten principles of
 citizen science. Freely published by their authors; check with them before reusing.
 
 **Not bit-identical to the publisher's copy** — re-exported or compressed, content unchanged as far as we
-know: the call statistics report, the generative-AI guidance, the Green Charter guidance for section 8, the
-extended gendered-innovations report, the IP-management fact sheet.
+know: the Feedback to Policy Report, the generative-AI guidance, the Green Charter guidance for section 8, the
+IP-management fact sheet.
+
+**Known to be dated** — the Work Programme, MSCA part, is the copy of December 2025 whose text layer still
+reads DRAFT on almost every page; the general annexes were updated on 29 September 2026 and the list of
+participating countries on 7 October 2026. The Guide, the 8-year note and its spreadsheet are for the 2026
+call. Take the current ones from the Funding & Tenders Portal before relying on them.
 
 ## Useful, but not redistributable — get them yourself
 
@@ -41,4 +45,5 @@ extended gendered-innovations report, the IP-management fact sheet.
 | Researcher Development Framework, Vitae | https://vitae.ac.uk/vitae-researcher-development-framework/ |
 | Career handbook with sample CVs, MIT | https://capd.mit.edu/resources/career-handbook/ |
 | *How to write a successful Marie Curie Postdoctoral Fellowship proposal*, C. Gallese | https://www.researchgate.net/publication/370472829 |
+| Manual for evaluators; published results of the last call | the Funding & Tenders Portal; your national contact point |
 | Ethics self-assessment template | the call page on the Funding & Tenders Portal |

@@ -15,15 +15,14 @@ this with personal data and unpublished ideas.
 editor — is the simplest: there is nothing to install. In Cowork, select the folder and make your first
 message *"Read CLAUDE.md and START-HERE.md"*.
 
-**3 · Type `/start`.** Claude asks you a dozen questions, fills in the workspace, and checks with you that
-you are eligible. Twenty minutes. If `/start` is not recognised, say *"start"*.
+**3 · Type `/start`.** Claude first checks with you that you are eligible, which takes a few dates, then
+asks for the rest and fills in the workspace. About half an hour. If `/start` is not recognised, say *"start"*.
 
 **4 · After that, one ladder step per session.** Say *"next ladder step"* to begin and *"end of day"* to
 close. Claude remembers where you were. Do not mount everything at once: each step turns on the piece the
 project needs at that phase.
 
-**Eligibility comes first** because the mobility rule and the experience cap can end an application. Checking
-them costs an hour.
+
 
 When you need to know **what to say to Claude** → `help.md`. **Where something lives** →
 `main_folder_map.txt`. **Which document to download, and when it goes stale** → `06-msca-kit/README.md`.
@@ -36,16 +35,17 @@ Your rules are in `CLAUDE.md`. This page is the reading order on day 0 and the f
 after.
 
 **Read, in this order:** `CLAUDE.md` including its Phase fixtures · `main_folder_map.txt` ·
-`Progress/next-session.md` · the folder map of anything you are about to touch.
+`Progress/next-session.md` · `claude-system/memory/MEMORY.md` · the folder map of anything you are about to
+touch.
 
 **Then run the `start` skill** (`.claude/skills/start/SKILL.md`): it sets up a fresh copy, and on every
-other day it serves the first unchecked ladder step, or the ⚡ NOW action once the ladder is done.
+other day it says the one thing to do now.
 
-**Before writing or editing any proposal prose**, load the four files named in `CLAUDE.md`'s
-mandatory-load list, and say in chat that you have.
+**Before writing or editing any proposal prose**, load the files named in `CLAUDE.md`'s mandatory-load
+list, and say in chat that you have.
 
-**Three things you never do.** You never delete — propose it, or move the file to `_to_delete/`, and the
-researcher empties that folder. You never write a `.docx`. You never draft or suggest a message to
+**Three things you never do.** You never delete: you move the file to `_to_delete/`, say so in chat, and
+the researcher empties that folder. You never write a `.docx` unless asked for it by name. You never draft or suggest a message to
 anyone outside the workspace unless asked for that message.
 
 ---

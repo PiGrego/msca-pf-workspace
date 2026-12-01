@@ -4,17 +4,15 @@
 
 **Where you left off:** —
 
-**⚡ NOW: do `SETUP-LADDER.md` step 1 — fill in the `CLAUDE.md` context block and the values in
-`PLACEHOLDERS.md`.** First step: open `PLACEHOLDERS.md`, work down the table, and leave a token empty
-rather than guessing it. Time-box 20 minutes.
+**⚡ NOW:** type `/start`, or say "start". Time-box half an hour.
 
-**Claude suggests after that:** ladder step 2 — the project instructions and the writing skill.
+**Next, probably:** —
 
 **Deadlines:**
 
 | When | What |
 | --- | --- |
-| **`{{DEADLINE}}`** | call deadline — hard, no extension |
+| **`{{DEADLINE}}`** | call deadline |
 | — | your host institution's internal cut-off (ask for it; it is rarely published) |
 
 **Open [you]:** —

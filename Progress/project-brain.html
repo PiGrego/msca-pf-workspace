@@ -137,8 +137,8 @@ const NODES = [
      This array is the only copy. */
 
   // Research zone
-  {id:"IDEA",label:"research idea",x:90,y:82,st:"locked"},
-  {id:"HOOK",label:"novelty claim",x:235,y:82,st:"locked"},
+  {id:"IDEA",label:"research idea",x:90,y:82,st:"stub"},
+  {id:"HOOK",label:"novelty claim",x:235,y:82,st:"stub"},
   {id:"POS",label:"positioning",x:90,y:126,st:"active"},
 
   // Evidence zone
@@ -147,7 +147,7 @@ const NODES = [
   {id:"QUEUE",label:"reading queue",x:90,y:244,st:"active"},
 
   // Host + partners
-  {id:"HOST",label:"host + supervisor",x:90,y:320,st:"locked"},
+  {id:"HOST",label:"host + supervisor",x:90,y:320,st:"stub"},
   {id:"HOSTDOC",label:"host documents",x:235,y:320,st:"active"},
   {id:"HOME",label:"home institution",x:90,y:364,st:"active"},
   {id:"PARTNER",label:"partners",x:235,y:364,st:"stub"},
@@ -210,7 +210,7 @@ const EDGES = [
   ["IDEA","S12","feed","method follows from the idea"],
   ["HOST","S13","feed","supervisor record and training offer"],
   ["HOSTDOC","S32","feed","institutional description"],
-  ["HOME","S32","inform","the mobility leg, if there is one"],
+  ["HOME","S32","inform","its role, if it has one"],
   ["PARTNER","S22","inform","exploitation route"],
   ["CV","S14","feed","selected highlights, not the CV again"],
   ["CAREER","S21","feed","the bridge to the target position"],
@@ -437,7 +437,7 @@ const DESC={
   SUBMIT:"The upload. Submit early; the last version submitted is the one evaluated.",
   NEXT:"The single source of now. Its top panel carries exactly one committed action.",
   MEM:"What survives a reorganisation: preferences, reasons, relationships. Never a path.",
-  GANTT:"The schedule, and the single source for work packages, milestones and the risk register.",
+  GANTT:"The calendar up to the deadline. The Gantt of §3.1 is a separate thing, in months from the start of the action.",
   FN_EOD:"Closes a session: maps, Gantt, log, memory, and the one committed action.",
   FN_META:"Audits the workspace for drift and mass. Read-only when unattended; every rule and tool change needs approval.",
   FN_SCAN:"Surfaces new papers weekly. Reports; never writes the queue itself.",

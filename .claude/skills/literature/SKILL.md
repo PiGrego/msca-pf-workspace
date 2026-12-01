@@ -31,14 +31,17 @@ analysis, index rows `pending`, the date of the last scan block) and ask.
 | **select** | "select key papers" | proposes what enters the backbone, what to read next, what to drop | `references/select.md` | mid |
 | **audit** | "check my citations" | every citation of a draft against its analysis | `references/audit.md` | mid |
 
-**frame.** Fill `literature-profile.md` from the researcher's own documents, quoting them; nothing invented.
-The framing, the priority axis and the themes come first: every other mode stops if they are empty. When
+**frame.** Fill `literature-profile.md` with the researcher, from what they say here and from their own documents;
+nothing invented. The framing, the priority axis and the themes come first. *Scan* and *select* stop without
+them. *Read* does not: with no profile it writes `profile-version: 0`, leaves relevance as `n/a`, files the
+analysis directly under `corpus-*/analysis/`, and the paper is placed when the profile exists. When
 one of those three, or the relevance scale, changes, raise `profile-version` by one and list the analyses
 written under an older version. They are stale until re-read against the new profile, the most important
 first. Do not ask for the claims here: they go in `claims.md`, when the researcher states them.
 
 **intake.** For each PDF the researcher dropped in a `corpus-*/pdf/` folder: read the title page, propose
-the name `YYYY - Authors - Title.pdf` and the index row (theme, priority, next reading), numbered. Rename
+the name `YYYY - Authors - Title.pdf` and the index row (theme, priority, next reading), numbered. A paper
+outside the topic is filed all the same, with the proposal to drop it. Rename
 nothing and write no row before the answer.
 
 ## Rules for every mode

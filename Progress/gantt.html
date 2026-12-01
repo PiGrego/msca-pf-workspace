@@ -100,7 +100,7 @@ body{display:flex;align-items:flex-start;justify-content:center;padding:16px;fon
       <div class="g-title">MSCA-PF &nbsp;·&nbsp; {{PROJECT-ACRONYM}} &nbsp;·&nbsp; {{HOST}} &nbsp;·&nbsp; {{FELLOWSHIP-TYPE}} {{DURATION}}M</div>
       <div class="g-stats" id="stats"></div>
     </div>
-    <div class="g-oneshot">⚠ ONE SHOT</div>
+    
   </div>
   <div class="col-head">
     <div class="lbl-space"></div>
@@ -143,8 +143,8 @@ function wp(days){return Math.max(days/SPAN*100,.3).toFixed(3)+'%'}
 function addDays(ds,n){const d=new Date(ds);d.setDate(d.getDate()+n);return d.toISOString().split('T')[0]}
 function fmtDate(ds){return new Date(ds).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
 
-// Status logic. Milestone horizon is 21 days (not 14): with under a month to the
-// deadline, a 14-day horizon would leave half the endgame reading as "wait".
+// Status logic. Milestone horizon is 21 days (not 14): a 14-day
+// horizon would leave much of the last month reading as "wait".
 const MS_HORIZON=21;
 function getStatus(item){
   if(item.t==='done'||item.t==='ms-done') return 'done';

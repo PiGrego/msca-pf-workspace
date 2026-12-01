@@ -11,19 +11,19 @@ they are: each exists because something went wrong without it.
 1. **Use this template** → *Create a new repository* → **Private** (or download the ZIP). Private,
    because you will fill it with personal data and unpublished ideas.
 2. **Open the folder with Claude Code** — the Code tab of the desktop app, the terminal or an editor.
-   Nothing to install. In Cowork, select the folder and say *"Read CLAUDE.md and START-HERE.md"* first.
-3. **Type `/start`.** Claude interviews you, fills in the workspace and checks your eligibility with you.
+   Nothing to install beyond Claude itself. In Cowork, select the folder and say *"Read CLAUDE.md and START-HERE.md"* first.
+3. **Type `/start`.** Claude checks your eligibility with you, then interviews you and fills in the workspace.
 
 From then on a working session is: *"next ladder step"* to open, the work, *"end of day"* to close. You
 need a Claude plan that includes Claude Code or Cowork; no programming, and no git beyond step 1.
-Python is optional: with it, every quote taken from a paper is checked by a script; without it, Claude checks
-each one by re-reading the page.
+Python with a PDF reader (poppler, or the pypdf package) is optional: with it, every quote taken from a paper
+is checked by a script; without it, Claude checks each one by re-reading the page.
 
 ## The process, day 0 to submission
 
 Ten phases. Each names the folder it fills and the ladder step that turns it on.
 
-1. **Set up.** Claude fills the fields by interview and checks you are eligible. → `/start`, ladder 1
+1. **Set up.** Claude checks you are eligible, then fills the fields by interview. → `/start`, ladder 1
 2. **Read the rules.** They are in `CLAUDE.md`, and they are yours to strike. → ladder 2
 3. **Start the rhythm.** A ritual that closes each session, a scratchpad that empties itself. → `Progress/`, ladder 3
 4. **Write the idea down.** In your own words, before a template shapes it. → `01-me/`, `02-project/`, ladder 4
@@ -59,7 +59,7 @@ tokens on it: reading a paper, sending an email, a strategic call. **[claude]** 
 named, fire and forget. **[together]** — needs your judgment and Claude's processing at once. That is
 what interactive sessions are for, and the safe default when nobody is sure.
 
-Two things are always yours. **Deletes and moves** — Claude proposes, you execute. And **anyone outside
+Two things are always yours. **Deletes** — Claude moves a file to `_to_delete/` and tells you; you empty it. Every other move is proposed first. And **anyone outside
 the workspace** — supervisors, offices, reviewers, anyone at all. Claude never drafts or suggests an
 external message unprompted; you ask first, and the ask covers that one message.
 
@@ -67,12 +67,11 @@ external message unprompted; you ask first, and the ask covers that one message.
 
 - `START-HERE.md`, `CLAUDE.md`, `help.md`, `main_folder_map.txt` — the entry, the rules, the phrasebook, the map.
 - `01-me/` … `07-alternative-funding/` — the structure, each folder with its own map and README.
-- `06-msca-kit/` — three vademecums (how to write it, how it is scored, what to file and when) and 56 documents.
+- `06-msca-kit/` — three vademecums (how to write it, how it is scored, what to file and when) and 50 documents.
 - `Progress/` — the dashboard, the Gantt, the flow map, five append-only records.
 - `.claude/skills/` — the nine tools. `claude-system/` — working conventions and the memory taxonomy.
 
-Every folder's README says what lives there, when it starts filling, and how to customise its map and
-seed files. Read those rather than this page.
+Each numbered folder has a README that says what lives there and when it starts filling.
 
 ## A warning worth reading
 

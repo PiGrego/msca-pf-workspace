@@ -38,8 +38,8 @@ analysis is deepened in place and, on your answer, the index row's `Status` beco
 1. Run `/literature` and choose *frame*: it fills `literature-profile.md` with you. Write `claims.md` yourself,
    when you know them; no reading ever opens it.
 2. Name your theme folders under `corpus-related/analysis/` **before the first analysis**, not after the
-   fiftieth. Numbered, so they sort: `corpus-related/analysis/00_reviews-and-standards/`
-   ships as an example, with an invented analysis inside it. Delete the example when you have a real one.
+   fiftieth. Numbered, so they sort: `corpus-related/analysis/00_reviews-and-standards/` ships
+   as an example. What an analysis looks like: `.claude/skills/literature/references/example-analysis.md`.
 3. Read light first, deep when it pays: a number you will cite, a claim, a doubt only the figures settle.
    The index row is written in the same turn. An analysis with no row is invisible.
 4. Start the backbone the day a paper first does work for a claim, not before.

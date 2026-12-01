@@ -19,7 +19,7 @@ given as one line, not enumerated: they are consulted by browsing.
 ├── programme-docs/                ← ★ AUTHORITY — official funder documents, read-only (13 shipped)
 ├── info-sessions/                 ← EMPTY — add your own contact point's decks; first-hand sources
 ├── part-B-template/               ← The editable Part B (B1+B2) template
-├── guides-handbooks/              ← Practical guides: how to apply, common mistakes, call statistics
+├── guides-handbooks/              ← Practical guides: how to apply, common mistakes, policy feedback
 │   ├── handbooks/                 ← EMPTY — add the current NCP handbook
 │   └── section-guides/            ← Section-specific aids — read before writing each §. Most official
 │                                     annexes ship; the drafting templates are yours to add

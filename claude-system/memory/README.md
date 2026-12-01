@@ -38,8 +38,8 @@ no frontmatter.
 
 Two more rules earn their place. **Write state, never events** — "the host is locked" survives; "we met
 on Tuesday" belongs in the iteration log. And **anything a file-move can break — a path, a folder name,
-a location — belongs in a folder map, not here**, because memory sits outside the workspace and a rename
-sweep cannot reach it. Test each line: *would renaming a folder make this wrong?* If yes, wrong store.
+a location — belongs in a folder map, not here**, because memory
+may sit outside the workspace, where a rename sweep cannot reach it. Test each line: *would renaming a folder make this wrong?* If yes, wrong store.
 
 **Silence is a valid outcome.** The default answer to "should this go in memory" is no.
 

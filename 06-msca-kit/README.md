@@ -13,9 +13,9 @@ official set the day you open the call page. Everything else in the kit is comme
 
 # The acquisition list
 
-**Most of this kit ships filled.** Fifty-six documents are already in the box, each under its publisher's own
+**Most of this kit ships filled.** Fifty documents are already in the box, each under its publisher's own
 terms; `THIRD-PARTY.md` at the root says whose they are, and links the ones that cannot be redistributed.
-Three things are deliberately empty, and only you can supply them:
+Some things are deliberately empty, and only you can supply them:
 
 - **`info-sessions/`** — your own national contact point's decks. Country-specific by nature, and the
   single richest source of facts that appear nowhere else.
@@ -43,7 +43,7 @@ the box has gone stale. Three refresh classes, and the class is the only decisio
 | Guide for Applicants | **EVERY CALL** | The master reference and final arbiter on any formal rule: page limits, structure, eligibility wording, secondment and short-visit definitions |
 | Administrative form (Part A), full — plus the short example if published | **EVERY CALL** | The Part A fields, to mine into a crib before you type into the portal |
 | Part B template (B1 + B2), editable | **EVERY CALL** | The file you actually fill |
-| Ethics self-assessment template | **EVERY CALL** | Needed the moment any Part A ethics answer is "yes". **Not shipped** — download it yourself from the portal. The copy this kit was built from turned out to be an annotated working file carrying two people's names, 30 margin comments and an email address in parts that a normal metadata check does not reach |
+| Ethics self-assessment template | **EVERY CALL** | Needed the moment any Part A ethics answer is "yes". **Not shipped** — download it yourself from the portal. Check any copy you are handed for other people's comments |
 | Experience-cap guidance + its eligibility calculator | **EVERY CALL** | The first thing to check, before anything else in this folder |
 | Third-country participation list | **EVERY CALL** | Decides whether a partner or a placement is fundable at all |
 | Evaluation form | **CHECK VERSION** | The literal form evaluators fill in, carrying the sub-criterion wording and the 0–5 rubric verbatim. It is version-numbered — copy the current wording out yourself |
@@ -58,13 +58,14 @@ the box has gone stale. Three refresh classes, and the class is the only decisio
 | Document | Class | Why |
 |---|---|---|
 | The agency's common-mistakes submission deck | **EVERY CALL** | Portal screenshots and the encoding errors that damage a good proposal. The single highest-value hour in this folder |
-| Call statistics / results report | **EVERY CALL** | Proposals received, success rate, **per-panel cut-off score.** This is where V2's design target comes from |
+| Published results of the last call | **EVERY CALL** | Proposals received, success rate, **per-panel cut-off score.** This is where V2's design target comes from. **Not shipped**: ask your national contact point |
+| *Feedback to Policy Report 2026* | **CHECK VERSION** | What the programme learnt from its fellowships, non-academic placements included. Useful for §2.1 and §2.3 |
 | A national-contact-point handbook for postdoctoral fellowships | **EVERY CALL** | Unofficial and per-call. Where it conflicts with the Guide, the Guide wins. **Not shipped**, link in `THIRD-PARTY.md` |
 | A submission how-to walkthrough | **CHECK VERSION** | Portal mechanics are stable year to year, the screenshots are not |
 | Responsible use of generative AI in research | **CHECK VERSION** | The disclosure rules you will need in Part B2 |
-| A peer-reviewed "how to apply" article | **TIMELESS** | Better than most blog posts, and short |
+| A peer-reviewed "how to apply" article | **CHECK VERSION** | Better than most blog posts, and short. Written for 2022: its one-third limit on secondments is now one half |
 | An external practical guide to proposal writing | **TIMELESS** | Structure and register, independent of the call. **Not shipped**, link in `THIRD-PARTY.md` |
-| A one-page final-submission checklist | **TIMELESS** | Write or find one. Print it. Work it at D-7 — the kit it came from carried an institution's name, so it was left out |
+| A one-page final-submission checklist | **TIMELESS** | Write or find one. Print it. Work it at D-7 |
 
 Notes you derive yourself from the documents above — a budget crib, a criteria summary, an
 institutional boilerplate paragraph — sit beside their source. They are yours, not the funder's, and
@@ -79,7 +80,7 @@ they go stale with your project rather than with the call.
 | Gantt templates, by fellowship type and duration | **CHECK VERSION** | A starting grid, not a requirement |
 | Environmental / green-charter guidance and text | **CHECK VERSION** | Half a page in B2, and it is scored nowhere — write it once, quickly |
 | Supervision guidelines and their annex | **CHECK VERSION** | §1.3 must state adherence explicitly. Quote the current edition. **The 2025 edition is not shipped**, link in `THIRD-PARTY.md` |
-| Evaluator manuals | **TIMELESS** | How the panel actually works, in the panel's own words |
+| Evaluator manual | **EVERY CALL** | How the panel actually works, in the panel's own words. **Not shipped**: take the current one from the portal |
 | Guidance on including visuals | **TIMELESS** | The template asks for figures. Most drafts do not deliver them |
 | `other-insights/` — background reading, one folder per theme: gender and gendered innovation, open science and citizen science, supervision, training and competence frameworks, intellectual property, communication–dissemination–exploitation, impact pathways and missions, the green transition | **TIMELESS** | Consulted once each, when its section comes up. Not required reading; the difference between a boilerplate paragraph and a specific one |
 

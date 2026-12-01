@@ -37,9 +37,9 @@ avoid congestion and compatibility problems; late proposals are not accepted. Yo
 times as you like until closure, and each new version replaces the previous one irreversibly — the last
 version submitted is the one evaluated.
 
-**Cross-year resubmission restriction — a different thing from those re-uploads.** A proposal scoring
-below the stated bar in one call may not be resubmitted to the next, and only one proposal per researcher
-per call is allowed. First-time applicants are unaffected now; the consequence is forward-looking, which
+**Cross-year resubmission restriction — a different thing from those re-uploads.** A proposal with the same
+host organisation and the same researcher that scored below 80% must not be resubmitted the following year
+(Work Programme 2026–27, p. 80–81), and only one proposal per researcher per call is allowed. First-time applicants are unaffected now; the consequence is forward-looking, which
 is why V2 sets the working target at the resubmission bar rather than the funding threshold. Verify the
 current bar in the Work Programme.
 
@@ -126,12 +126,13 @@ font would: you cannot use a smaller-looking face to sneak past the page limit.
   inclusion and exclusion criteria; personal-data processing including special categories; activities
   outside the EU); potential impact (risk to participants, incidental findings, AI as its own named
   sub-point, animals, environment, health and safety); compliance (data protection, informed consent,
-  ethics-committee approval, incidental-findings reporting). **Two sub-points apply to more proposals than
-  their authors expect — research with humans, and processing of personal data — and both need real text,
-  not an ellipsis.**
+  ethics-committee approval, incidental-findings reporting). Every sub-point that applies needs real text, not an
+  ellipsis; processing of personal data applies to more proposals than their authors expect.
 - **Security screening** — state not applicable if there are no dual-use concerns, after checking the
   security self-assessment questions in Part A rather than assuming.
 - **Environmental considerations** — at most half a page. Your institution may have boilerplate.
+- **Generative-AI disclosure** — if AI was used to prepare the proposal, an explanation at the end of Part B2:
+  which tool, for which purpose, in which sections (Guide 2026, p. 17–18).
 - **Letter of commitment** — **required for global fellowships only.** A standard European fellowship does
   not need one at the funder's level. Confirm this in the current Guide before spending a week chasing one.
 

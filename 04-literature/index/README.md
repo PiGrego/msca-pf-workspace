@@ -15,6 +15,7 @@ an analysis without a row is invisible, and a batch pass is the one nobody does.
 Two columns carry the weight. **`Path`** points at the analysis, so the CSV is a table of contents rather
 than a list. **`Status`** is the pipeline state — `pending`, `selected`, `to-discard` — and it is the ONLY
 place that state is recorded. There is deliberately no `selected/` folder: a folder saying the same thing
-is a second place for it to go stale. `Rating` is your 1–5 judgement, `Relevance` the analyst's H/M/L; keep
+is a second place for it to go stale. `Priority` and `Next` are yours: P1 to P3, and the
+reading that comes next. `Rating` is your 1–5 judgement, `Relevance` the analyst's H/M/L; keep
 both, because a disagreement between them is a signal worth reading. `Read status` is the depth reached:
 `none`, `light` or `deep`.

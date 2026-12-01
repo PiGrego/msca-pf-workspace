@@ -16,22 +16,20 @@ There is nothing to install: every tool is a skill already in `.claude/skills/`.
 
 ---
 
-- [ ] **1 · Set up.** Type `/start`: a private copy, the fields filled by interview, the eligibility
-  check. · **[together]** · Unlocks everything: until this is done, every rule in the shell runs on empty
+- [ ] **1 · Set up.** Type `/start`: a private copy, the eligibility check, then the fields by interview. · **[together]** · Unlocks everything: until this is done, every rule in the shell runs on empty
   tokens.
 
-- [ ] **2 · Read the rules once.** Open `CLAUDE.md` and strike what you disagree with — they are yours
-  now. · **[you]** · Unlocks model routing, the red-team default, and the writing pass.
+- [ ] **2 · Read the rules, when you like.** Optional: skim `CLAUDE.md` and strike what you disagree with.
+  They are yours now. · **[you]** · Unlocks model routing, the red-team default, and the writing pass.
 
 - [ ] **3 · Start the session rhythm.** Close your first session with `/end-of-day`. Leave work for later
   in `Progress/TO-PROMPT.txt` and run it with `/to-prompt`. · **[together]** · Unlocks the daily loop: a
   session that closes itself, and a scratchpad that empties itself.
 
-- [ ] **4 · Start yourself and your idea.** `01-me/` — record the eligibility check, then the CV and the
-  evidence. Then `02-project/`, the idea in your own words. · **[together]**
+- [ ] **4 · Start yourself and your idea.** `01-me/` — the CV and the evidence. Then `02-project/`, the idea in your own words. · **[together]**
 
-- [ ] **5 · Start the host track.** Open `03-host-and-network/` when a host conversation begins, fill the
-  CORDIS lists of `04-literature/literature-profile.md`, and run `/cordis-scan`. · **[together]**
+- [ ] **5 · Start the host track.** Open `03-host-and-network/` when a host conversation begins, run
+  `/cordis-scan`: the first run fills the framing and the lists with you. · **[together]**
 
 - [ ] **6 · Start the literature.** Run `/literature` and choose *frame*: Claude fills the profile with you.
   Then scan, read, and select the papers that carry the argument. ·

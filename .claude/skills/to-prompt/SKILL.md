@@ -29,7 +29,7 @@ Items arrive from two sources and they are not equal.
 
 - **Tagged `[AUTO-SAFE]`**, queued by an unattended audit run — reversible, zero-judgment fixes: stamp a
   date, fix a stale pointer, add a missing description, strip archaeology out of a map. **Execute these.**
-- **Written by the researcher**, a free-text task left before sleeping. **Execute these**, applying the
+- **Written by the researcher**, a free-text task left for later. **Execute these**, applying the
   ambiguity rule below.
 - **Tagged `[NEEDS-YOU]`, or anything that turns out to need a judgment call** — a merge, a move, a
   delete, an archive, a state-tag change, a memory write, a rule or tool change, a substantive rewrite.
@@ -58,7 +58,8 @@ you. Ignore it and proceed.
 - Never send an email, make a purchase, submit a form, or take any irreversible action outside the
   workspace.
 - Never invent a citation, URL, statistic or identifier. Unverifiable facts take `[unverified]`.
-- Deletes and moves are the researcher's manual act: propose, never execute.
+- Deletes and moves are the researcher's manual act: propose, never execute, except a move into
+  `_to_delete/`, announced in the report.
 - If a researcher-written item is ambiguous, make a reasonable assumption, state it at the top of your
   output, and proceed. **An `[AUTO-SAFE]` item that turns out to be ambiguous is by definition not
   auto-safe** — leave it instead.

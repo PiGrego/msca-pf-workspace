@@ -6,8 +6,8 @@ Four files and three folders. Everything else in the workspace is material; this
   where you left off, ONE committed action, the deadlines, your open items. Density lives below the
   fold, never above it.
 - **`gantt.html`** — the schedule. Open it in a browser. Set `DEADLINE` in the script once; every other
-  date is derived from it. It is also the single source for work packages, milestones and the risk
-  register when §3.1 gets drafted.
+  date is derived from it. It is your calendar up to the deadline. The Gantt of §3.1 is another thing: months from
+  the start of the action, with no actual dates, as the template asks.
 - **`TO-PROMPT.txt`** — the async scratchpad. Work handed off to a cheaper model or a later run goes
   here as a self-contained brief. Empty means nothing is queued.
 - **`project-brain.html`** — the flow map: what feeds what, what blocks what. Topology only, no dates. Open it

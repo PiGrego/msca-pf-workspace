@@ -22,7 +22,7 @@ Light and deep run the same steps. Only the depth changes.
 3. **Write** the analysis in the layout below. A paper already analysed is corrected in place; the old
    text is material to check, never a source.
 4. **Check the quotes.** `python .claude/skills/literature/scripts/quote_check.py <analysis> <folder>` —
-   every quote must come back `exact`. Without Python, re-open each cited page and compare by eye, and
+   exit code 0: every quote `exact`, and no fact row without one. Without Python, re-open each cited page and compare by eye, and
    write `quotes-checked: by eye`. A quote that fails twice is cut and reported, never softened.
 5. **Index row**, same turn: `index-related.csv`, `index-host.csv` or `index-own.csv`, with `Read status` =
    light or deep. `Status` stays as it is: promotion is the researcher's.
@@ -30,7 +30,8 @@ Light and deep run the same steps. Only the depth changes.
 
 ## Layout — verdict first, each fact once
 
-File name: `YYYY_first-author_short-title.md`. Facts carry an ID (F1, F2 …); other sections refer to it.
+File name: `YYYY_first-author_short-title.md`. A worked example, invented: `example-analysis.md`, beside this file.
+Text that is not from the PDF goes in «guillemets». Facts carry an ID (F1, F2 …); other sections refer to it.
 
 ```
 ---

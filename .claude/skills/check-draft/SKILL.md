@@ -9,7 +9,8 @@ description: "Check a proposal draft part by part with the researcher: every num
 Available:    from setup ladder step 8 — once a section exists
 Runs:         on request, one section per round; unattended only when asked for by name
 Reads:        CLAUDE.md · the draft the researcher names · vademecum-1 for its field · the analyses it cites
-Writes:       minor fixes in the draft (a Markdown draft only) · one dated review file beside it
+Writes:       minor fixes in the draft (a Markdown draft only) · one dated review file in
+              05-drafts/B1_revisions/
 Exit check:   every number and citation of the section has a verdict, and the round ends with the list of
               what was checked and needed no change
 ```
@@ -21,7 +22,8 @@ Claude applies the minor ones.** `/mock-panel` asks how the draft would score; t
 ## 1 · Start
 
 Never choose the file: ask for the path if none was given. Say in one paragraph what the section has to
-achieve. Ask only what changes the path: check against the analyses alone, or the PDFs too?
+achieve. The default checks every claim against its analysis, and every number against the
+PDF; say so, and ask nothing else.
 
 ## 2 · The structure, before any sentence
 
@@ -64,7 +66,7 @@ researcher has settled is reopened out loud or not at all.
 - **When the researcher corrects one place, extract the rule and run it on the whole document**, parts
   already checked included.
 - A question about a source is a question. It is not an instruction to change the text.
-- **Review file**: `<draft name>_check_YYYY-MM-DD.md`, beside the draft. A finding left only in chat is lost
+- **Review file**: `05-drafts/B1_revisions/<draft name>_check_YYYY-MM-DD.md`, wherever the draft is. A finding left only in chat is lost
   when the chat ends. The document itself holds content only: no history, no decision tags.
 
 Close each round with *Checked, no change needed*, then the major points, then the next section.

@@ -30,7 +30,7 @@ Guide for Applicants before you rely on it; where a section guide and the Guide 
 - **Part B1: 10 A4 pages, hard cap.** Pages 11 and beyond are invisible to evaluators.
 - Reference font Times New Roman 11 pt body; margins at least 15 mm on all sides. The minimum font size
   applies to table text too. Gantt chart: minimum 8 pt.
-- No cover page, no table of contents. Page numbers in the footer. Do not delete template tags.
+- No cover page, no table of contents. Page numbers in the footer.
 - Avoid hyperlinks in body text — evaluators are instructed to ignore them.
 - **References count toward the 10 pages.**
 - Use figures, diagrams and text boxes to break up prose. This is an instruction in the template, not
@@ -59,8 +59,8 @@ substantially shaped the work; verify every AI-generated citation independently 
 a named risk; do not upload unpublished or sensitive material to a tool without assurance it will not be
 reused. A disclosure statement is expected in Part B2 when generative AI was used in preparing the
 proposal, naming the tool, the purpose, the sections, its limitations, and confirming that citations
-were checked. **Verify the exact placement against the current Guide before submitting** — this rule has
-been carried in unofficial handbooks more precisely than in the official ones.
+were checked. The 2026 Guide puts it at the end of Part B2 (section on artificial
+intelligence, p. 17–18). **Verify the placement against the current Guide before submitting.**
 
 ### Drafting-mechanics checklist
 
@@ -170,7 +170,7 @@ Where | Indicator** · an IP strategy naming the institutional transfer office, 
 even if provisional · at least one original, non-generic outreach activity.
 
 **Do / don't.** DO keep commercial claims light, provisional and evidence-based; **no unsourced market
-numbers in Part B**. DON'T let pitch-deck vocabulary migrate into the proposal. DON'T write "not
+numbers in Part B**. DON'T let marketing vocabulary migrate into the proposal. DON'T write "not
 applicable" for IP — a one-line transfer-office statement is required.
 
 ### §2.3 — Scientific, societal and economic impact *(Impact, 30%)*
@@ -183,8 +183,7 @@ it is meaningful, with target groups named · explicit links to specific policy 
 "European priorities" in the abstract · only impacts to which the project contributes *directly*.
 
 **Do / don't.** DO quantify magnitude (how widespread) and importance (the value of the benefit)
-separately — the template distinguishes them. DON'T pick more than two or three pathways. DON'T cite a
-scale-of-need figure as sourced until it is.
+separately — the template distinguishes them. DON'T pick more than two or three pathways. DON'T give a figure for the size of the problem until it has a source.
 
 ### §3.1 — Work plan, risks, effort *(Implementation, 20%)*
 
@@ -246,8 +245,7 @@ Property · MSCA — Marie Skłodowska-Curie Actions · PF — Postdoctoral Fell
 ## References
 
 - The call's own Part B section guidance and evaluation-criteria notes (`guides-handbooks/`).
-- The official Part B1 section-guide files for §1.1–§1.4, §2 and §3 (`guides-handbooks/section-guides/`).
 - Work Programme and Guide for Applicants (`programme-docs/`) — the primary authority for every formal rule above.
-- An NCP postdoctoral-fellowships handbook — **unofficial**; where it conflicts with the Work Programme or the Guide, those win.
+- An NCP postdoctoral-fellowships handbook, not shipped — **unofficial**; where it conflicts with the Work Programme or the Guide, those win.
 - Baumert, P., Cenni, F., Antonkine, M.L. (2022). "Ten simple rules for a successful EU Marie Skłodowska-Curie Actions Postdoctoral (MSCA) fellowship application." *PLOS Computational Biology* 18(8).
 - European Commission, DG Research and Innovation. *Living guidelines on the responsible use of generative AI in research*.

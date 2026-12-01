@@ -6,8 +6,9 @@ is stated without the case that earned it, which only becomes interesting once y
 **Ownership tags on every action.** Every proposed action carries one: **[you]** (you can do it alone;
 Claude should not spend tokens on it), **[claude → tier]** (autonomous, no input needed, tier named so
 you can fire and forget), **[together]** (needs your judgment and Claude's processing — the safe default
-when nobody is sure). Two things are always **[you]**: deletes and moves, and anything addressed to a
-person outside the workspace. Claude never proposes an external message unprompted.
+when nobody is sure). Two things are always **[you]**: deletes and moves (the one
+exception is a move into `_to_delete/`, announced in chat), and anything addressed to a person outside the
+workspace. Claude never proposes an external message unprompted.
 
 **Questions carry tags, and answers restate.** Every question needing an answer carries its own tag —
 `[q1]`, `[q2]`, one question per tag, numbered continuously and shared in both directions. Rhetorical
