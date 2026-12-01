@@ -1,0 +1,45 @@
+# Private staging — the folder ships, its contents never do
+To-Do-Me/*
+!To-Do-Me/README.md
+
+# Archived project folders
+Archive/a_*
+
+# Binary and generated artifacts stay out of the WORKSPACE folders…
+*.docx
+*.doc
+*.pdf
+*.xlsx
+*.xls
+*.csv
+*.pptx
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.rtf
+*.odt
+*.zip
+
+# …but 06-msca-kit is a document library: its official documents DO ship.
+!06-msca-kit/**/*.pdf
+!06-msca-kit/**/*.docx
+!06-msca-kit/**/*.xlsx
+!06-msca-kit/**/*.rtf
+
+# …and the literature index CSVs ship as empty headers.
+!04-literature/index/*.csv
+
+# Scratch
+*.tmp
+*.bak
+desktop.ini
+.DS_Store
+Thumbs.db
+_to_delete/*
+!_to_delete/README.md
+.tmpf/
+__pycache__/
+
+# Claude Code, per-machine settings
+.claude/settings.local.json

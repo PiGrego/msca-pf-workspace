@@ -1,0 +1,18 @@
+05-drafts/  (Proposal Sections & Drafts)
+
+STATE TAGS: [LIVE] = guides decisions, must be current · [FROZEN] = was live, superseded, kept as record
+Untagged = reference material, created to be read not updated (age is not staleness).
+│
+├── 05_folder_map.txt          ← This file
+├── README.md                  ← Drafting order, page budget, filing rules, and what lives here
+├── B1_proposal/               ← The B1 deliverable: section drafts, the supplementary, the question register
+│   └── section-preparation/   ← What you read or feed in before a section is written; a file leaves
+│                                when its section is written
+├── B1_figures/                ← Figure sources and their generators; one subfolder per figure
+├── B1_revisions/              ← Reviewers' annotated copies, and one ledger holding every revision input
+├── B1_mock-evaluation-panel/  ← Mock-panel reports, one dated file per run
+├── B2-A_Proposal/             ← The administrative half: Part A crib, Part B2 sections, close-out notes
+└── Submissions/               ← [FROZEN] What the portal actually holds — the record, not a working copy
+
+Pointers: Gantt → Progress/ · supervisor comment digests → 03-host-and-network/host/ · drafting order
+and filing rules → README.md · funder scoring and page limits → CLAUDE.md and the vademecums.

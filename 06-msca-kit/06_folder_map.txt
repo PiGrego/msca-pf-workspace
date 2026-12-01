@@ -1,0 +1,30 @@
+06-msca-kit/  (Funder Rules & Career Resources)
+
+STATE TAGS: [LIVE] = guides decisions, must be current · [FROZEN] = was live, superseded, kept as record
+Untagged = reference material, created to be read not updated (age is not staleness).
+This folder is reference BY DESIGN — official documents, decks and templates never go stale, they get
+superseded by a new call. Only the working files below are audited for currency. Reference subtrees are
+given as one line, not enumerated: they are consulted by browsing.
+│
+├── 06_folder_map.txt              ← This file
+├── README.md                      ← ★ START HERE — the acquisition list: every document worth having,
+│                                   tagged EVERY CALL / CHECK VERSION / TIMELESS
+├── README-top-sources.md          ← [LIVE] The kit ranked by usefulness while drafting
+├── WHERE-TO-PUT-WHAT.md           ← [LIVE] Filing guide for this folder
+├── useful-websites.md             ← [LIVE] Curated URL list: portal, funder, NCP, mobility
+├── vademecum-1-drafting.md        ← [LIVE] ★ How to write each field
+├── vademecum-2-evaluation.md      ← [LIVE] ★ How it is scored, and the self-review protocol
+├── vademecum-3-submission-admin.md ← [LIVE] ★ What to file, when, with whom; the only home for dates
+│
+├── programme-docs/                ← ★ AUTHORITY — official funder documents, read-only (13 shipped)
+├── info-sessions/                 ← EMPTY — add your own contact point's decks; first-hand sources
+├── part-B-template/               ← The editable Part B (B1+B2) template
+├── guides-handbooks/              ← Practical guides: how to apply, common mistakes, call statistics
+│   ├── handbooks/                 ← EMPTY — add the current NCP handbook
+│   └── section-guides/            ← Section-specific aids — read before writing each §. Most official
+│                                     annexes ship; the drafting templates are yours to add
+│       ├── excellence/            ← B1 §1 (50%) + other-insights/ background reading
+│       ├── impact/                ← B1 §2 (30%) + other-insights/ background reading
+│       └── implementation/        ← B1 §3 (20%) + other-insights/ background reading
+├── home-institution-templates/    ← EMPTY — your institution's own forms and internal process notes
+└── career-tools/                  ← Career-planning material; feeds §1.4 and §2.1

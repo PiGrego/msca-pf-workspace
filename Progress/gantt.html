@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSCA-PF Gantt</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#eae9e4}
+body{display:flex;align-items:flex-start;justify-content:center;padding:16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.outer{width:100%;max-width:1440px;aspect-ratio:16/10;display:flex;flex-direction:column;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.g-hd{flex-shrink:0;padding:8px 14px 6px;background:#12122a;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.g-title{font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.g-stats{display:flex;gap:14px;font-size:10px;color:#8888aa;flex-wrap:wrap;margin-top:2px}
+.g-stat-val{font-weight:600}
+.g-oneshot{flex-shrink:0;font-size:10px;font-weight:800;background:#d85a30;color:#fff;padding:3px 10px;border-radius:3px;letter-spacing:.08em;white-space:nowrap}
+/* column header */
+.col-head{flex-shrink:0;display:flex;border-bottom:1.5px solid #d3d1c7;background:#f6f5f1}
+.lbl-space{width:210px;min-width:210px;border-right:1px solid #d3d1c7}
+.st-space{width:62px;min-width:62px;border-right:1.5px solid #d3d1c7;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#999}
+.col-tl{position:relative;flex:1;height:38px}
+.mo-band{position:absolute;top:0;height:19px;display:flex;align-items:center;padding-left:5px;font-size:8.5px;font-weight:700;color:#444;text-transform:uppercase;letter-spacing:.05em;border-right:1px solid #c8c6bf;overflow:hidden}
+.wk-lbl{position:absolute;bottom:1px;height:18px;display:flex;align-items:center;font-size:7.5px;color:#999;transform:translateX(-50%);white-space:nowrap}
+.wk-line-hd{position:absolute;top:19px;bottom:0;width:.5px;background:#d8d6cf}
+.mo-line-hd{position:absolute;top:0;bottom:0;width:1px;background:#c8c6bf}
+.td-arrow{position:absolute;bottom:1px;height:18px;display:flex;align-items:center;font-size:7.5px;color:#ba7517;font-weight:800;transform:translateX(-50%);white-space:nowrap;z-index:5}
+/* scrollable body */
+.g-body{flex:1;overflow-y:auto;overflow-x:hidden}
+/* rows */
+.g-phase{display:flex;height:16px;background:#eeece6}
+.g-ph-lbl{width:210px;min-width:210px;padding:0 6px 0 10px;font-size:8.5px;font-weight:800;color:#555;display:flex;align-items:center;text-transform:uppercase;letter-spacing:.05em;border-right:1px solid #d3d1c7}
+.g-ph-st{width:62px;min-width:62px;border-right:1.5px solid #d3d1c7}
+.g-ph-tl{position:relative;flex:1}
+.g-row{display:flex;height:17px;border-bottom:.5px solid #eeece6;transition:background .1s}
+.g-row:hover{background:#f5f4f0}
+.g-row.is-active{background:#f0faf4}
+.g-row.is-active:hover{background:#e8f7ef}
+.g-lbl{width:210px;min-width:210px;padding:0 6px 0 14px;font-size:10px;color:#333;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid #e8e6e0;flex-shrink:0}
+/* status column */
+.g-st{width:62px;min-width:62px;display:flex;align-items:center;justify-content:center;border-right:1.5px solid #e0ded8;flex-shrink:0}
+.st-pill{font-size:7px;font-weight:700;letter-spacing:.05em;padding:1.5px 5px;border-radius:10px;white-space:nowrap;text-transform:uppercase}
+.st-done  {background:#d4edd8;color:#2a6e45}
+.st-active{background:#c2f2d8;color:#0f5230}
+.st-soon  {background:#fde8c0;color:#7a5000}
+.st-overdue{background:#fad4d4;color:#8a1c1c}
+.st-wait  {background:#dce5f5;color:#2d4a70}
+.st-future{background:#dce5f5;color:#6a84aa}
+.st-ms-due{background:#fde8c0;color:#7a5000}
+.st-ms-past{background:#fad4d4;color:#8a1c1c}
+/* timeline */
+.g-tl{position:relative;flex:1}
+.bar{position:absolute;height:10px;top:3.5px;border-radius:2px;display:flex;align-items:center;padding-left:3px;overflow:hidden;cursor:default}
+.bar-lbl{font-size:7.5px;color:rgba(255,255,255,.9);font-weight:600;white-space:nowrap}
+.done{background:#6ea880}
+.crit{background:#d05e35}
+.nrml{background:#4a85c4}
+.ovrd{background:#c43b3b}
+.ms{position:absolute;width:10px;height:10px;top:3.5px;transform:rotate(45deg) translateX(-50%);cursor:default}
+.ms-done{background:#6ea880}
+.ms-crit{background:#c9852a}
+.ms-hard{background:#c43b3b}
+.ms-tag{position:absolute;top:0;height:17px;display:flex;align-items:center;padding-left:8px;font-size:8px;color:#888;white-space:nowrap;pointer-events:none}
+/* grid */
+.wk-line{position:absolute;top:0;bottom:0;width:.5px;background:#f0ede6;pointer-events:none}
+.wk-band-now{position:absolute;top:0;bottom:0;background:rgba(186,117,23,.07);pointer-events:none;z-index:1}
+.mo-line{position:absolute;top:0;bottom:0;width:1px;background:#dedad2;pointer-events:none}
+.td-line{position:absolute;top:0;bottom:0;width:2px;background:#ba7517;opacity:.8;z-index:8;pointer-events:none}
+/* legend */
+.legend{flex-shrink:0;display:flex;gap:8px;align-items:center;padding:5px 14px;background:#f6f5f1;border-top:1px solid #dedad2;flex-wrap:wrap}
+.li{display:flex;align-items:center;gap:4px;font-size:8.5px;color:#666}
+.ld{width:13px;height:7px;border-radius:1px}
+.lm{width:9px;height:9px;transform:rotate(45deg);display:inline-block}
+/* expanded row */
+.g-row.is-expanded{height:31px}
+.g-row.is-expanded .g-lbl{white-space:normal;line-height:1.25;align-items:flex-start;padding-top:4px;font-weight:700}
+.g-row.is-expanded .g-st{align-items:flex-start;padding-top:5px}
+.exp-note{position:absolute;top:15px;left:0;right:0;font-size:7px;color:#2a6e45;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px;pointer-events:none}
+/* sub-rows */
+.g-sub{display:flex;height:14px;border-bottom:.5px solid #f4f2ec;background:#fafaf8}
+.g-sub:hover{background:#f2f1ec}
+.g-sub-lbl{width:210px;min-width:210px;padding:0 6px 0 22px;font-size:8.5px;color:#555;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid #e8e6e0;flex-shrink:0;gap:4px}
+.g-sub-lbl .sub-icon{flex-shrink:0;font-size:9px}
+.g-sub-st{width:62px;min-width:62px;display:flex;align-items:center;justify-content:center;border-right:1.5px solid #e0ded8;flex-shrink:0}
+.g-sub-tl{position:relative;flex:1}
+.sub-dot{position:absolute;width:5px;height:5px;border-radius:50%;top:4px;transform:translateX(-50%)}
+.sub-dot-open{background:#d05e35}
+.sub-dot-done{background:#6ea880}
+.sub-bar{position:absolute;height:7px;top:3px;border-radius:2px}
+.sub-bar-open{background:#d05e35}
+.sub-bar-done{background:#6ea880}
+/* tooltip */
+.tt{position:fixed;background:#12122a;color:#eee;padding:6px 9px;border-radius:4px;font-size:9.5px;line-height:1.6;pointer-events:none;z-index:999;display:none;max-width:300px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.tt strong{color:#fff;font-size:10px}
+</style>
+</head>
+<body>
+<div class="outer">
+  <div class="g-hd">
+    <div>
+      <div class="g-title">MSCA-PF &nbsp;·&nbsp; {{PROJECT-ACRONYM}} &nbsp;·&nbsp; {{HOST}} &nbsp;·&nbsp; {{FELLOWSHIP-TYPE}} {{DURATION}}M</div>
+      <div class="g-stats" id="stats"></div>
+    </div>
+    <div class="g-oneshot">⚠ ONE SHOT</div>
+  </div>
+  <div class="col-head">
+    <div class="lbl-space"></div>
+    <div class="st-space">Status</div>
+    <div class="col-tl" id="col-tl"></div>
+  </div>
+  <div class="g-body"><div id="rows"></div></div>
+  <div class="legend">
+    <div class="li"><span class="st-pill st-active">active</span>&nbsp;Running today</div>
+    <div class="li"><span class="st-pill st-soon">soon</span>&nbsp;Starts ≤7 days</div>
+    <div class="li"><span class="st-pill st-done">done</span></div>
+    <div class="li"><span class="st-pill st-overdue">overdue</span></div>
+    <div class="li"><span class="st-pill st-wait">wait</span>&nbsp;Future task</div>
+    <div class="li" style="margin-left:6px"><div class="ld done"></div>Done</div>
+    <div class="li"><div class="ld crit"></div>Critical path</div>
+    <div class="li"><div class="ld nrml"></div>Non-critical</div>
+    <div class="li"><div class="ld ovrd"></div>Overdue</div>
+    <div class="li"><div class="lm" style="background:#6ea880"></div>&nbsp;Milestone done</div>
+    <div class="li"><div class="lm" style="background:#c9852a"></div>&nbsp;Milestone due</div>
+    <div class="li"><div class="lm" style="background:#c43b3b"></div>&nbsp;Hard limit</div>
+    <div class="li"><div style="width:2px;height:10px;background:#ba7517;display:inline-block;border-radius:1px"></div>&nbsp;Today</div>
+    <div class="li" style="margin-left:auto;color:#bbb;font-size:8px">Set DEADLINE in the script &nbsp;·&nbsp; Hover for details</div>
+  </div>
+</div>
+<div class="tt" id="tt"></div>
+<script>
+// ── THE ONLY LINE YOU MUST EDIT ──────────────────────────────────────────────
+// Your call deadline, {{DEADLINE}}, as YYYY-MM-DD. Everything else is derived
+// from it: the chart spans PREP_DAYS before the deadline to three days after.
+const DEADLINE='2099-12-31';
+const PREP_DAYS=150;
+// ─────────────────────────────────────────────────────────────────────────────
+const DL=new Date(DEADLINE);
+function dOff(n){const d=new Date(DL);d.setDate(d.getDate()+n);return d.toISOString().split('T')[0]}
+const S0=new Date(dOff(-PREP_DAYS)), SE=new Date(dOff(3)), TODAY=new Date();
+const TODAY_STR=TODAY.toISOString().split('T')[0];
+const SPAN=(SE-S0)/864e5;
+function p(ds){return((new Date(ds)-S0)/(SE-S0)*100).toFixed(3)+'%'}
+function wp(days){return Math.max(days/SPAN*100,.3).toFixed(3)+'%'}
+function addDays(ds,n){const d=new Date(ds);d.setDate(d.getDate()+n);return d.toISOString().split('T')[0]}
+function fmtDate(ds){return new Date(ds).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+
+// Status logic. Milestone horizon is 21 days (not 14): with under a month to the
+// deadline, a 14-day horizon would leave half the endgame reading as "wait".
+const MS_HORIZON=21;
+function getStatus(item){
+  if(item.t==='done'||item.t==='ms-done') return 'done';
+  const start=new Date(item.s);
+  if(item.d===0){
+    if(start<TODAY) return 'ms-past';
+    const dAway=(start-TODAY)/864e5;
+    if(dAway<=MS_HORIZON) return 'ms-due';
+    return 'future';
+  }
+  const end=new Date(addDays(item.s,item.d));
+  if(start<=TODAY && TODAY<end) return 'active';
+  if(start>TODAY && (start-TODAY)/864e5<=7) return 'soon';
+  if(start>TODAY) return 'future';
+  if(item.t==='ovrd') return 'overdue';
+  return 'overdue';
+}
+
+const STATUS_CFG={
+  done:     {cls:'st-done',   lbl:'done'},
+  active:   {cls:'st-active', lbl:'active'},
+  soon:     {cls:'st-soon',   lbl:'soon'},
+  overdue:  {cls:'st-overdue',lbl:'overdue'},
+  future:   {cls:'st-wait',   lbl:'wait'},
+  'ms-due': {cls:'st-ms-due', lbl:'due'},
+  'ms-past':{cls:'st-ms-past',lbl:'missed'},
+};
+
+const weeks=[];
+for(let i=0;i<=22;i++){const d=new Date(S0);d.setDate(d.getDate()+i*7);if(d<=SE)weeks.push({n:i+1,ds:d.toISOString().split('T')[0]});}
+
+// Month bands, generated from S0..SE so no calendar date is hardcoded.
+const MONTH_LBL=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const months=[];
+{
+  let cur=new Date(S0);
+  while(cur<SE){
+    const next=new Date(cur.getFullYear(), cur.getMonth()+1, 1);
+    const end=next<SE?next:SE;
+    months.push({lb:MONTH_LBL[cur.getMonth()],
+                 s:cur.toISOString().split('T')[0],
+                 e:end.toISOString().split('T')[0]});
+    cur=next;
+  }
+}
+
+// Current week band boundaries
+const todayPct=parseFloat(p(TODAY_STR));
+const weekStart=new Date(TODAY); weekStart.setDate(weekStart.getDate()-weekStart.getDay()+1); // Mon
+const weekEnd=new Date(weekStart); weekEnd.setDate(weekEnd.getDate()+7);
+const weekStartDs=weekStart.toISOString().split('T')[0];
+const weekEndDs=weekEnd.toISOString().split('T')[0];
+
+// ── DATA ─────────────────────────────────────────────────────────────────────
+// Three placeholder rows. Replace them with your own work packages, milestones
+// and review rounds; keep the shape. Fields:
+//   phase — a heading row, no bar
+//   n     — label. A milestone whose label starts "M<digit>" gets that tag drawn
+//   s     — start date, YYYY-MM-DD. Use dOff(-90) to place it relative to the deadline
+//   d     — duration in days; 0 makes it a milestone
+//   t     — bar: 'crit' | 'nrml' | 'done' | 'ovrd' · milestone: 'ms-done' | 'ms-hard' | (default)
+//   note  — one or two sentences, shown on hover and under the expanded row
+//   subs  — optional [{n, done, note}] sub-items
+// Status (active / soon / overdue / due / missed) is computed from the dates,
+// never written here. Say what a row IS and where its record lives — not how
+// the row changed; that belongs in Progress/logs-and-records/iteration-log.md.
+const data=[
+  {phase:'{{PROJECT-ACRONYM}} — work packages'},
+  {n:'WP1  Replace me — first work package', s:dOff(-140),d:70,t:'crit',
+   note:'Placeholder. One or two sentences saying what this package is and which folder holds its record.',
+   subs:[{n:'A sub-item, ticked when done',done:false,note:'Sub-items are optional.'}]},
+  {n:'WP2  Replace me — second work package', s:dOff(-70),d:55,t:'nrml',
+   note:'Placeholder. Non-critical-path work: it can slip without moving the deadline.'},
+  {n:'M1  Submission', s:dOff(0),d:0,t:'ms-hard',
+   note:'Placeholder milestone on the deadline itself. A milestone is a decision or verification point, not a deliverable.'},
+];
+
+// Build column header
+const colTl=document.getElementById('col-tl');
+months.forEach(m=>{
+  const band=document.createElement('div');band.className='mo-band';
+  band.style.left=p(m.s);band.style.right=(100-parseFloat(p(m.e)))+'%';
+  band.textContent=m.lb;colTl.appendChild(band);
+  if(m.s!==months[0].s){const ml=document.createElement('div');ml.className='mo-line-hd';ml.style.left=p(m.s);colTl.appendChild(ml);}
+});
+weeks.forEach(w=>{
+  const lb=document.createElement('div');lb.className='wk-lbl';lb.style.left=p(w.ds);lb.textContent='W'+w.n;colTl.appendChild(lb);
+  if(w.n>1){const wl=document.createElement('div');wl.className='wk-line-hd';wl.style.left=p(w.ds);colTl.appendChild(wl);}
+});
+const tdA=document.createElement('div');tdA.className='td-arrow';tdA.style.left=p(TODAY_STR);tdA.textContent='▼ today';colTl.appendChild(tdA);
+
+// Tooltip
+const tt=document.getElementById('tt');
+function bindTip(el,item){
+  el.addEventListener('mousemove',e=>{
+    tt.style.display='block';tt.style.left=(e.clientX+12)+'px';tt.style.top=(e.clientY-10)+'px';
+    const end=item.d>1?` → ${fmtDate(addDays(item.s,item.d))}`:'';
+    const dur=item.d>0?`${item.d} days`:'milestone';
+    tt.innerHTML=`<strong>${item.n.replace(/^[⚠⛔→]\s*/,'')}</strong><br>${fmtDate(item.s)}${end} · ${dur}<br><span style="color:#8888aa">${item.note||''}</span>`;
+  });
+  el.addEventListener('mouseleave',()=>{tt.style.display='none';});
+}
+
+// Grid helper
+function mkGrid(el){
+  const wb=document.createElement('div');wb.className='wk-band-now';
+  wb.style.left=p(weekStartDs);wb.style.right=(100-parseFloat(p(weekEndDs)))+'%';
+  el.appendChild(wb);
+  weeks.forEach(w=>{if(w.n>1){const l=document.createElement('div');l.className='wk-line';l.style.left=p(w.ds);el.appendChild(l);}});
+  months.forEach(m=>{if(m.s!==months[0].s){const l=document.createElement('div');l.className='mo-line';l.style.left=p(m.s);el.appendChild(l);}});
+  const tl=document.createElement('div');tl.className='td-line';tl.style.left=p(TODAY_STR);el.appendChild(tl);
+}
+
+// Find the first active critical task (or first active task) to expand
+const expandItem=(()=>{
+  const activeCrit=data.find(i=>!i.phase && i.d>0 && i.t==='crit' && getStatus(i)==='active');
+  if(activeCrit) return activeCrit;
+  const activeAny=data.find(i=>!i.phase && i.d>0 && getStatus(i)==='active');
+  if(activeAny) return activeAny;
+  return data.find(i=>!i.phase && i.d>0 && getStatus(i)==='soon')||null;
+})();
+
+// Build rows
+const rowsEl=document.getElementById('rows');
+let doneN=0,activeN=0,ovrdN=0,totalN=0;
+
+data.forEach(item=>{
+  if(item.phase){
+    const pr=document.createElement('div');pr.className='g-phase';
+    pr.innerHTML=`<div class="g-ph-lbl">${item.phase}</div><div class="g-ph-st"></div><div class="g-ph-tl"></div>`;
+    rowsEl.appendChild(pr);return;
+  }
+  totalN++;
+  const st=getStatus(item);
+  if(st==='done')doneN++;
+  if(st==='active')activeN++;
+  if(st==='overdue'||st==='ms-past')ovrdN++;
+
+  const isExp=(item===expandItem);
+  const row=document.createElement('div');
+  row.className='g-row'+(st==='active'?' is-active':'')+(isExp?' is-expanded':'');
+
+  const lbl=document.createElement('div');lbl.className='g-lbl';lbl.title=item.n;lbl.textContent=item.n;
+  row.appendChild(lbl);
+
+  const stEl=document.createElement('div');stEl.className='g-st';
+  const cfg=STATUS_CFG[st]||STATUS_CFG.future;
+  stEl.innerHTML=`<span class="st-pill ${cfg.cls}">${cfg.lbl}</span>`;
+  row.appendChild(stEl);
+
+  const tl=document.createElement('div');tl.className='g-tl';mkGrid(tl);
+
+  if(item.d===0){
+    const ms=document.createElement('div');
+    ms.className='ms '+(item.t==='ms-done'?'ms-done':item.t==='ms-hard'?'ms-hard':'ms-crit');
+    ms.style.left=p(item.s);bindTip(ms,item);tl.appendChild(ms);
+    const tag=document.createElement('div');tag.className='ms-tag';tag.style.left=p(item.s);
+    const mn=item.n.match(/M\d/);tag.textContent=mn?mn[0]:'';tl.appendChild(tag);
+  } else {
+    const bar=document.createElement('div');bar.className='bar '+item.t;
+    bar.style.left=p(item.s);bar.style.width=wp(item.d);
+    if(item.d>=14){const bl=document.createElement('span');bl.className='bar-lbl';bl.textContent=item.d+'d';bar.appendChild(bl);}
+    bindTip(bar,item);tl.appendChild(bar);
+    if(isExp && item.note){
+      const en=document.createElement('div');en.className='exp-note';
+      en.textContent='▶ '+item.note;tl.appendChild(en);
+    }
+  }
+  row.appendChild(tl);rowsEl.appendChild(row);
+
+  if(item.subs){
+    item.subs.forEach(sub=>{
+      const sr=document.createElement('div');sr.className='g-sub';
+      const icon=sub.done?'✓':'○';
+      const sl=document.createElement('div');sl.className='g-sub-lbl';sl.title=sub.note||'';
+      sl.innerHTML=`<span class="sub-icon" style="color:${sub.done?'#6ea880':'#d05e35'}">${icon}</span>${sub.n}`;
+      const ss=document.createElement('div');ss.className='g-sub-st';
+      ss.innerHTML=`<span class="st-pill ${sub.done?'st-done':'st-overdue'}" style="font-size:6.5px">${sub.done?'done':'open'}</span>`;
+      const stl=document.createElement('div');stl.className='g-sub-tl';
+      weeks.forEach(w=>{if(w.n>1){const l=document.createElement('div');l.className='wk-line';l.style.left=p(w.ds);stl.appendChild(l);}});
+      if(sub.d>0){
+        const sbar=document.createElement('div');sbar.className='sub-bar '+(sub.done?'sub-bar-done':'sub-bar-open');
+        sbar.style.left=p(sub.s);sbar.style.width=wp(sub.d);
+        bindTip(sbar,sub);stl.appendChild(sbar);
+      } else {
+        const dot=document.createElement('div');dot.className='sub-dot '+(sub.done?'sub-dot-done':'sub-dot-open');
+        dot.style.left=p(sub.s);
+        bindTip(dot,sub);stl.appendChild(dot);
+      }
+      sr.appendChild(sl);sr.appendChild(ss);sr.appendChild(stl);
+      rowsEl.appendChild(sr);
+    });
+  }
+});
+
+// Stats
+const dTarget=Math.round((new Date(dOff(-7))-TODAY)/864e5);
+const dDeadline=Math.round((DL-TODAY)/864e5);
+document.getElementById('stats').innerHTML=
+  `<span><span class="g-stat-val" style="color:#7ecf95">${doneN}</span> done</span>`+
+  `<span><span class="g-stat-val" style="color:#a8e8c0">${activeN}</span> active</span>`+
+  `<span><span class="g-stat-val" style="color:#f08080">${ovrdN}</span> overdue</span>`+
+  `<span><span class="g-stat-val" style="color:#f0c060">${dTarget}</span> days to internal target</span>`+
+  `<span><span class="g-stat-val" style="color:#f08080">${dDeadline}</span> to deadline</span>`+
+  `<span style="color:#d85a30;font-weight:600">Part B1 → 10 pp</span>`;
+</script>
+</body>
+</html>

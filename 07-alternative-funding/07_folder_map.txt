@@ -1,0 +1,9 @@
+07-alternative-funding/  (Parallel & Backup Funding)
+
+STATE TAGS: [LIVE] = guides decisions, must be current · [FROZEN] = was live, superseded, kept as record
+Untagged = reference material, created to be read not updated (age is not staleness).
+│
+├── 07_folder_map.txt      ← This file
+├── README.md              ← Scheme index and decision log; how to add a new scheme
+├── prizes/                ← Thesis and research prizes
+└── submitted-requests/    ← Completed submissions to other schemes, read-only archive

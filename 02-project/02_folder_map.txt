@@ -1,0 +1,14 @@
+02-project/  (Research Idea & Positioning)
+
+STATE TAGS: [LIVE] = guides decisions, must be current · [FROZEN] = was live, superseded, kept as record
+Untagged = reference material, created to be read not updated (age is not staleness).
+│
+├── 02_folder_map.txt   ← This file
+├── README.md           ← What lives here and when it starts filling
+├── ideas-drafts/       ← Sandbox: prior drafts, experimental framings, rejected approaches
+├── notes/              ← Scratch notes, not proposal-bound
+└── state-of-the-art/   ← Your own reports and positioning context (external papers → 04-literature/)
+
+Not yet present, and expected: the research idea itself (versioned, and marked [FROZEN] the moment its
+science moves into the drafts folder), the acronym and naming record, and a parked-ideas vault for the
+side thoughts that must not derail the proposal.

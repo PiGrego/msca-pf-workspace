@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Brain — flow map</title>
+<!--
+  HUMAN-FACING VIEW of the project flow map. Canonical topology = the Nodes / Functions / Edges tables in project-brain.md.
+  This file is data-driven: edit the NODES / EDGES arrays below; layout is by explicit x,y (grid units).
+  Maintained by the metacognition skill.
+-->
+<style>
+  :root{
+    --bg:#fbfbfa; --ink:#2b2b2b; --muted:#8a8f98; --edge:#8d959d;
+    --blocked:#fde2e2; --blockedS:#c0392b;
+    --done:#e3f6e8; --doneS:#27ae60;
+    --stub:#fff4d6; --stubS:#d4a017;
+    --dormant:#ececec; --dormantS:#9a9a9a;
+    --locked:#d6eaf8; --lockedS:#2980b9;
+    --transient:#f3e8fd; --transientS:#8e44ad;
+    --fn:#fbeee0; --fnS:#d35400;
+    --slot:#eef2f7; --slotS:#5d6d7e;
+    --active:#ffffff; --activeS:#b9bec4;
+    --pending:#fff7e8; --pendingS:#c9912e;
+    --spine:#c0392b;
+  }
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  #wrap{max-width:1680px;margin:0 auto;padding:14px 16px 28px}
+  h1{font-size:16px;margin:0 0 2px}
+  .sub{color:var(--muted);font-size:12px;margin:0 0 10px}
+  #legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 6px;font-size:11px;color:#444}
+  .lg{display:inline-flex;align-items:center;gap:5px}
+  .sw{width:13px;height:13px;border-radius:3px;border:1.5px solid #999;display:inline-block}
+  .hint{color:var(--muted);font-size:11px;margin:2px 0 12px}
+
+  /* Layout Structure */
+  .layout-body{display:flex;gap:18px;align-items:flex-start}
+  .canvas-area{flex:1;min-width:0}
+  svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid #ececec;border-radius:8px}
+
+  /* Nodes & Edges */
+  .zlabel{fill:#9a9aa0;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .crit{font-size:10px;font-weight:700;fill:#fff;letter-spacing:.04em}
+  .node rect{stroke-width:1.5px}
+  .node text{font-size:11px;fill:var(--ink);pointer-events:none}
+  .node .id{font-size:8.5px;fill:var(--muted);font-weight:700;letter-spacing:.03em}
+  .node{cursor:pointer}
+  .edge{fill:none;stroke:var(--edge);stroke-width:1.7px;opacity:.8;transition:opacity .14s,stroke-width .14s}
+  .edge.inform{stroke-dasharray:4 3}
+  .edge.constrain{stroke-dasharray:1.5 4;stroke:#a48ab8}
+  .edge.block{stroke:#e08e8e;stroke-dasharray:6 4;stroke-width:1.8px}
+  .edge.write{stroke:#d99a63;stroke-dasharray:3 3}
+  .edge.cond{stroke:#b8830f;stroke-dasharray:2 4}
+  .edge.writeGated{stroke:#d35400;stroke-dasharray:2 4}
+  .edge.spine{stroke:var(--spine);stroke-width:3.4px;opacity:1}
+  .elabel{font-size:9px;fill:#7c828a;paint-order:stroke;stroke:#fbfbfa;stroke-width:3px;stroke-linejoin:round}
+  .dim{opacity:.08}
+  /* RESTING — the backbone reads first, but the rest of the wiring stays legible behind it.
+     Raise it if the recessed wiring reads as invisible; lower it if it competes with the backbone. */
+  svg.resting .edge{opacity:.36;stroke-width:1.2px}
+  svg.resting .edge.spine{opacity:1;stroke-width:3.4px}
+  svg.resting .elabel{opacity:.4}
+  svg.resting .elabel.spinelabel{opacity:1}
+  /* SELECTED — the clicked node's own edges come forward: brighter, thicker, and re-stacked
+     above every other edge (still beneath the node boxes, which must stay readable). */
+  .edge.live{opacity:1;stroke-width:2.8px}
+  .edge.spine.live{stroke-width:4px}
+  .elabel.live{opacity:1;font-weight:700}
+  svg.hidefn .fnnode,svg.hidefn .fnedge,svg.hidefn .fnzone{display:none}
+  .controls{display:flex;gap:14px;align-items:center;margin:2px 0 10px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+  .controls label{display:flex;gap:5px;align-items:center;cursor:pointer;user-select:none}
+  .controls input{cursor:pointer;margin:0}
+  .hot rect{stroke-width:2.6px}
+
+  /* Lateral Information Panel */
+  .side-panel{
+    width:320px;
+    flex-shrink:0;
+    position:sticky;
+    top:14px;
+    background:#12122a;
+    color:#eee;
+    padding:16px;
+    border-radius:8px;
+    font-size:11px;
+    line-height:1.5;
+    box-shadow:0 4px 16px rgba(0,0,0,.15);
+    border:1px solid #2c2c4a;
+    max-height:calc(100vh - 40px);
+    overflow-y:auto;
+  }
+  .side-panel .panel-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+  .side-panel strong{color:#fff;font-size:13px;display:block;margin-bottom:2px}
+  .side-panel .ttid{color:#9aa0c0;font-size:10px;font-weight:700;letter-spacing:.04em;display:inline-block}
+  .side-panel .pin-badge{background:#2980b9;color:#fff;font-size:9px;padding:2px 6px;border-radius:3px;font-weight:600;text-transform:uppercase}
+  .side-panel .ttd{color:#cfd2e6;margin:10px 0;line-height:1.45;font-size:11px}
+  .side-panel .ttc{border-top:1px solid #2c2c4a;padding-top:10px;margin-top:10px;color:#c8cbe0;font-size:10px}
+  .side-panel .ttc .cg{margin-bottom:4px}
+  .side-panel .k{color:#7f86ad}
+  .side-panel .empty-state{color:#8f95b2;padding:12px 0}
+  .side-panel .empty-state strong{color:#c5c9e0;font-size:12px;margin-bottom:6px}
+  .side-panel .empty-state p strong{display:inline;font-size:inherit;margin:0;color:#e2e5f5}
+</style>
+</head>
+<body>
+
+<div id="wrap">
+  <h1>Project Brain — flow map</h1>
+  <p class="sub">MSCA-PF <b>{{PROJECT-ACRONYM}}</b> · convergence toward Part B1, scored Excellence 50 / Impact 30 / Implementation 20 · canonical topology in <code>project-brain.md</code></p>
+
+  <div id="legend"></div>
+  <div class="controls">
+    <label><input type="checkbox" id="tg-edges"> show every edge at rest</label>
+    <label><input type="checkbox" id="tg-fn" checked> show the functions band</label>
+  </div>
+  <p class="hint">At rest the red backbone reads first and the rest of the wiring sits behind it, visible but recessed. <b>Click a node</b> and its own edges come forward — brighter, thicker, stacked above the others — while everything unconnected drops back; click again, or click the empty canvas, to return to rest. Red backbone = active binding constraint. Orange band = functions (writers); ᴳ marker / dotted-orange edge = gated.</p>
+
+  <div class="layout-body">
+    <div class="canvas-area">
+      <svg id="g" viewBox="0 0 1320 840" role="img" aria-label="Project flow map"></svg>
+    </div>
+
+    <!-- Separate Lateral Space -->
+    <aside id="side-panel" class="side-panel">
+      <div id="panel-content">
+        <div class="empty-state" id="empty-slot"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+/* ---- DATA MODEL ---------------------------------------------------------- */
+const NODES = [
+  /* PLACEHOLDER TOPOLOGY. Every node below is generic. Replace them with your own artifacts and
+     functions, keep the shape: id, label, x, y, and st (a state key from FILL, below).
+     The canonical tables live in project-brain.md — edit there first, regenerate this in the same turn. */
+
+  // Research zone
+  {id:"IDEA",label:"research idea",x:90,y:82,st:"locked"},
+  {id:"HOOK",label:"novelty claim",x:235,y:82,st:"locked"},
+  {id:"POS",label:"positioning",x:90,y:126,st:"active"},
+
+  // Evidence zone
+  {id:"PAPERS",label:"paper corpus",x:90,y:200,st:"active"},
+  {id:"KEY",label:"citation backbone",x:235,y:200,st:"pending"},
+  {id:"QUEUE",label:"reading queue",x:90,y:244,st:"active"},
+
+  // Host + partners
+  {id:"HOST",label:"host + supervisor",x:90,y:320,st:"locked"},
+  {id:"HOSTDOC",label:"host documents",x:235,y:320,st:"active"},
+  {id:"HOME",label:"home institution",x:90,y:364,st:"active"},
+  {id:"PARTNER",label:"partners",x:235,y:364,st:"stub"},
+
+  // Researcher + external
+  {id:"CV",label:"CV + eligibility",x:90,y:528,st:"active"},
+  {id:"CAREER",label:"career plan",x:235,y:528,st:"stub"},
+
+  // Part B1 — Excellence
+  {id:"S11",label:"§1.1 objectives + SoA",x:660,y:100,st:"pending"},
+  {id:"S12",label:"§1.2 methodology",x:880,y:100,st:"pending"},
+  {id:"S13",label:"§1.3 supervision",x:660,y:160,st:"pending"},
+  {id:"S14",label:"§1.4 experience",x:880,y:160,st:"pending"},
+
+  // Part B1 — Impact
+  {id:"S21",label:"§2.1 career",x:660,y:272,st:"pending"},
+  {id:"S22",label:"§2.2 dissemination",x:880,y:272,st:"pending"},
+  {id:"S23",label:"§2.3 impact",x:660,y:310,st:"pending"},
+
+  // Part B1 — Implementation
+  {id:"S31",label:"§3.1 work plan",x:660,y:410,st:"pending"},
+  {id:"S32",label:"§3.2 host quality",x:880,y:410,st:"pending"},
+
+  // The administrative half
+  {id:"PARTA",label:"Part A",x:660,y:570,st:"stub"},
+  {id:"B2",label:"Part B2",x:880,y:570,st:"stub"},
+
+  // Release loop
+  {id:"B1MASTER",label:"B1 master",x:1120,y:100,st:"active"},
+  {id:"B1DOC",label:"B1 release",x:1120,y:148,st:"pending"},
+  {id:"SUBMIT",label:"submission",x:1120,y:196,st:"stub"},
+
+  // Control / memory
+  {id:"NEXT",label:"next-session",x:1120,y:445,st:"active"},
+  {id:"MEM",label:"memory",x:1120,y:493,st:"active"},
+  {id:"GANTT",label:"gantt",x:1120,y:541,st:"active"},
+
+  // Functions — the writers
+  {id:"FN_EOD",label:"end-of-day ritual",x:130,y:762,st:"fn"},
+  {id:"FN_META",label:"metacognition",x:400,y:762,st:"fn"},
+  {id:"FN_SCAN",label:"literature scan",x:670,y:762,st:"fn"},
+  {id:"FN_PANEL",label:"mock panel",x:930,y:762,st:"fn"},
+  {id:"FN_TOPROMPT",label:"TO-PROMPT disp.",x:1170,y:762,st:"fn"},
+];
+
+const EDGES = [
+  /* [from, to, kind, note] — kind is a key of VERB below.
+     The SPINE is what currently limits the next output. Redraw it when the constraint moves;
+     that redrawing is the point of this map. */
+  ["IDEA","S11","spine","the idea becomes the objectives"],
+  ["S11","B1MASTER","spine","every section lands in the master"],
+  ["B1MASTER","B1DOC","spine","the master is poured into the release format"],
+  ["B1DOC","SUBMIT","spine","exported and uploaded"],
+
+  ["HOOK","S11","feed","the claim the objectives have to defend"],
+  ["POS","S11","feed","the framing sentence"],
+  ["QUEUE","PAPERS","feed","what to read next"],
+  ["PAPERS","KEY","feed","forms become anchors"],
+  ["KEY","S11","constrain","no gap sentence without a gap quote"],
+  ["IDEA","S12","feed","method follows from the idea"],
+  ["HOST","S13","feed","supervisor record and training offer"],
+  ["HOSTDOC","S32","feed","institutional description"],
+  ["HOME","S32","inform","the mobility leg, if there is one"],
+  ["PARTNER","S22","inform","exploitation route"],
+  ["CV","S14","feed","selected highlights, not the CV again"],
+  ["CAREER","S21","feed","the bridge to the target position"],
+  ["S12","S31","inform","work packages restate the method"],
+  ["S13","S31","inform","training activities carry months"],
+  ["S23","S22","inform","impact decides what dissemination is for"],
+  ["S14","B2","feed","the CV echo"],
+  ["S32","B2","feed","the capacities echo"],
+  ["B1DOC","PARTA","inform","abstract and title, copied not rewritten"],
+
+  ["FN_EOD","NEXT","write","one committed action, every session"],
+  ["FN_EOD","GANTT","write","ticks and statuses"],
+  ["FN_EOD","MEM","write","what survives a reorganisation"],
+  ["FN_META","GANTT","writeGated","proposals only, on approval"],
+  ["FN_SCAN","QUEUE","writeGated","never writes the queue unattended"],
+  ["FN_PANEL","B1MASTER","inform","scores it, never edits it"],
+  ["FN_TOPROMPT","NEXT","cond","executes what it is cleared for"],
+];
+
+const ZONES = [
+  {x:16,y:45,w:308,h:115,label:"research"},
+  {x:16,y:166,w:308,h:115,label:"evidence"},
+  {x:16,y:286,w:308,h:202,label:"host + partners"},
+  {x:16,y:494,w:308,h:158,label:"researcher + external"},
+  {x:340,y:166,w:210,h:352,label:"synthesis"},
+  {x:16,y:706,w:1288,h:118,label:"functions — the writers"},
+  {x:1040,y:60,w:230,h:165,label:"release loop"},
+  {x:1040,y:400,w:210,h:230,label:"control / memory"},
+];
+
+/* Optional: per-lane word counts, if you are tracking a page budget. Left empty on purpose.
+   A count carried in a flow map is re-measured every time it is used and stale in between, so read
+   it from the build itself rather than from here. The empty set keeps the renderer happy. */
+const WORDS = {};
+const WORDS_TOTAL = 0;
+
+const LANES = [
+  {x:556,y:34,w:472,h:462,label:"PART B1 — THE 10-PAGE PROPOSAL",fill:"#34495e"},
+  {x:556,y:512,w:472,h:162,label:"THE ADMINISTRATIVE HALF — PART A + PART B2",fill:"#7f8c8d"},
+  {x:570,y:55,w:440,h:160,label:"EXCELLENCE · 50%",fill:"#2980b9"},
+  {x:570,y:238,w:440,h:98,label:"IMPACT · 30%",fill:"#8e44ad"},
+  {x:570,y:375,w:440,h:98,label:"IMPLEMENTATION · 20%",fill:"#16a085"},
+];
+
+const FILL = {
+  blocked:["var(--blocked)","var(--blockedS)"],done:["var(--done)","var(--doneS)"],
+  stub:["var(--stub)","var(--stubS)"],dormant:["var(--dormant)","var(--dormantS)"],
+  locked:["var(--locked)","var(--lockedS)"],transient:["var(--transient)","var(--transientS)"],
+  fn:["var(--fn)","var(--fnS)"],slot:["var(--slot)","var(--slotS)"],active:["var(--active)","var(--activeS)"],
+  pending:["var(--pending)","var(--pendingS)"]
+};
+
+/* ---- RENDER -------------------------------------------------------------- */
+const NS="http://www.w3.org/2000/svg";
+const svg=document.getElementById("g");
+const panelContent=document.getElementById("panel-content");
+const idx=Object.fromEntries(NODES.map(n=>[n.id,n]));
+
+function el(t,a){
+  const e=document.createElementNS(NS,t);
+  for(const k in a)e.setAttribute(k,a[k]);
+  return e;
+}
+
+function measure(s){
+  return Math.max(72, s.length * 6.2 + 20);
+}
+
+const defs=el("defs",{});
+[["ah","var(--edge)"],["ahS","var(--spine)"],["ahB","#e08e8e"],["ahW","#e6b48a"],["ahG","#d35400"]].forEach(([id,c])=>{
+  const m=el("marker",{id,markerWidth:8,markerHeight:8,refX:6,refY:3,orient:"auto",markerUnits:"strokeWidth"});
+  m.appendChild(el("path",{d:"M0,0 L6.5,3 L0,6 Z",fill:c}));defs.appendChild(m);
+});
+svg.appendChild(defs);
+
+ZONES.forEach(z=>{
+  svg.appendChild(el("rect",{x:z.x,y:z.y,width:z.w,height:z.h,rx:10,fill:"#f4f4f2",stroke:"#e6e6e2"}));
+  const t=el("text",{class:"zlabel",x:z.x+10,y:z.y+15});t.textContent=z.label;svg.appendChild(t);
+});
+
+LANES.forEach(l=>{
+  svg.appendChild(el("rect",{x:l.x,y:l.y,width:l.w,height:l.h,rx:10,fill:l.fill,"fill-opacity":.06,stroke:l.fill,"stroke-opacity":.5,"stroke-width":1.2}));
+  svg.appendChild(el("rect",{x:l.x+8,y:l.y+7,width:l.label.length*6.9+13,height:16,rx:4,fill:l.fill}));
+  const t=el("text",{class:"crit",x:l.x+14,y:l.y+19});t.textContent=l.label;svg.appendChild(t);
+  if(WORDS[l.label]){
+    const w=WORDS[l.label], pct=Math.round(w/WORDS_TOTAL*100);
+    const r=el("text",{x:l.x+l.w-10,y:l.y+19,"text-anchor":"end","font-size":"9.5px",fill:l.fill,"fill-opacity":.85,"font-weight":"600"});
+    r.textContent=`${w.toLocaleString()} net words · ${pct}% of the draft`;
+    svg.appendChild(r);
+  }
+});
+
+const H=28;
+NODES.forEach(n=>{n.w=measure(n.label);n.h=H;});
+
+function anchor(n,toward){
+  const cx=n.x,cy=n.y,hw=n.w/2,hh=n.h/2;
+  let dx=toward.x-cx,dy=toward.y-cy; if(dx===0&&dy===0)return{x:cx,y:cy};
+  const sx=hw/Math.max(Math.abs(dx),1e-3),sy=hh/Math.max(Math.abs(dy),1e-3),s=Math.min(sx,sy);
+  return {x:cx+dx*s,y:cy+dy*s};
+}
+
+const edgeEls=[];
+EDGES.forEach(([a,b,kind,tag])=>{
+  const na=idx[a],nb=idx[b]; if(!na||!nb)return;
+  const pa=anchor(na,nb),pb=anchor(nb,na);
+  const mx=(pa.x+pb.x)/2, my=(pa.y+pb.y)/2 - Math.min(30,Math.abs(pb.x-pa.x)*0.1);
+  const d=`M${pa.x},${pa.y} Q${mx},${my} ${pb.x},${pb.y}`;
+  const head={spine:"ahS",block:"ahB",write:"ahW",writeGated:"ahG"}[kind]||"ah";
+  const isFn=a.startsWith("FN_")||b.startsWith("FN_");
+  const p=el("path",{class:"edge "+kind+(isFn?" fnedge":""),d,"marker-end":`url(#${head})`});
+  p.dataset.a=a;p.dataset.b=b;svg.appendChild(p);edgeEls.push(p);
+  if(tag){
+    const isLim=tag==="limiter";
+    const lab=el("text",{class:"elabel"+(isFn?" fnedge":"")+(kind==="spine"?" spinelabel":""),x:mx,y:my-4,"text-anchor":"middle",
+      "font-weight":isLim?"700":"600",fill:(isLim||kind==="spine")?"var(--spine)":"var(--muted)","font-size":isLim?null:"9px"});
+    lab.textContent=isLim?"active limiter":tag;svg.appendChild(lab);
+    p._lab=lab;                       // keep the label with its edge so both re-stack together
+  }
+});
+
+const nodeEls={};
+NODES.forEach(n=>{
+  const g=el("g",{class:"node"+(n.st==="fn"?" fnnode":"")});g.dataset.id=n.id;
+  const [f,s]=FILL[n.st];
+  const rx = n.st==="slot" ? 12 : (n.st==="fn" ? 5 : 6);
+  const ra={x:n.x-n.w/2,y:n.y-n.h/2,width:n.w,height:n.h,rx,fill:f,stroke:s};
+  if(n.st==="pending") ra["stroke-dasharray"]="4 2";
+  g.appendChild(el("rect",ra));
+  
+  const idt=el("text",{class:"id",x:n.x-n.w/2+5,y:n.y-n.h/2+9});
+  idt.textContent=n.id.replace(/^FN_/,"ƒ ");
+  g.appendChild(idt);
+
+  const t=el("text",{x:n.x,y:n.y+6,"text-anchor":"middle"});
+  t.textContent=n.label;
+  g.appendChild(t);
+
+  svg.appendChild(g);nodeEls[n.id]=g;
+  g.addEventListener("click",ev=>{ev.stopPropagation();togglePin(n);});
+});
+
+let pinned=null;
+
+/* Stacking anchor: nodes are appended after every edge, so inserting an edge immediately before
+   the first node raises it above all other edges while keeping it beneath the node boxes. */
+const firstNodeEl = svg.querySelector("g.node");
+
+function focus(id){
+  const keep=new Set([id]);
+  edgeEls.forEach(e=>{if(e.dataset.a===id||e.dataset.b===id){keep.add(e.dataset.a);keep.add(e.dataset.b);}});
+  edgeEls.forEach(e=>{
+    const on=(e.dataset.a===id||e.dataset.b===id);
+    e.classList.toggle("dim",!on);
+    e.classList.toggle("live",on);
+    if(e._lab){e._lab.classList.toggle("dim",!on);e._lab.classList.toggle("live",on);}
+    if(on&&firstNodeEl){svg.insertBefore(e,firstNodeEl); if(e._lab) svg.insertBefore(e._lab,firstNodeEl);}
+  });
+  Object.entries(nodeEls).forEach(([k,g])=>{g.classList.toggle("dim",!keep.has(k));g.classList.toggle("hot",k===id);});
+  
+  if(!pinned) {
+    updatePanel(idx[id], false);
+  }
+}
+
+function clearF(){
+  edgeEls.forEach(e=>{e.classList.remove("dim","live"); if(e._lab) e._lab.classList.remove("dim","live");});
+  Object.values(nodeEls).forEach(g=>g.classList.remove("dim","hot"));
+  if(!pinned) {
+    updatePanel(null);
+  }
+}
+
+function togglePin(n){
+  if(pinned===n.id){ unpin(); return; }
+  pinned=n.id; 
+  svg.classList.remove("resting");
+  focus(n.id);
+  updatePanel(n, true);
+}
+
+function unpin(){ 
+  pinned=null; applyResting();
+  
+  clearF(); 
+}
+
+svg.addEventListener("click",()=>{ if(pinned) unpin(); });
+
+/* ---- RESTING MODE + BAND TOGGLE ------------------------------------------ */
+const tgEdges=document.getElementById("tg-edges"), tgFn=document.getElementById("tg-fn");
+function applyResting(){ svg.classList.toggle("resting", !tgEdges.checked && !pinned); }
+tgEdges.addEventListener("change",applyResting);
+tgFn.addEventListener("change",()=>svg.classList.toggle("hidefn",!tgFn.checked));
+applyResting();
+
+/* ---- TOOLTIP & SIDE PANEL DATA ------------------------------------------ */
+const DESC={
+  IDEA:"The research idea in your own words, before a template shapes it. Freeze it the day its science moves into the drafts folder.",
+  HOOK:"The defensible novelty claim — the specific intersection, not the generic technique.",
+  POS:"The one-sentence framing the whole of §1.1 hangs from.",
+  PAPERS:"The three corpora and their per-paper analysis forms. Reference by design; only the digests are audited.",
+  KEY:"The citation backbone: the gap, its nearest prior art, the anchors per theme, and the verbatim gap quotes.",
+  QUEUE:"What to read next and why — the order the index does not carry.",
+  HOST:"The host and supervisor: profile, research direction, and one decisions digest per meeting.",
+  HOSTDOC:"Institutional documents from the host — capacities, support services, the description paragraph for Part B2.",
+  HOME:"Your current institution: internal process, deadlines, and whether any of it binds you at all.",
+  PARTNER:"Any organisation with a named role: a secondment, a placement, an exploitation route. Check how each is encoded before writing it anywhere.",
+  CV:"Eligibility first — the mobility rule and the experience cap can end the application. Then the CV.",
+  CAREER:"The long-term goal and the bridge to it. A deliverable in the first months of the grant, and a scored section before that.",
+  S11:"Objectives and state of the art. Everything flows from here; write it first and rewrite it last.",
+  S12:"Methodology, interdisciplinarity, the gender dimension, open science. Concrete or it scores as generic.",
+  S13:"Supervision, training, and two-way transfer of knowledge. The risk is asymmetry that reads as overlap.",
+  S14:"Your experience, as a narrative. Selected highlights — never the CV again.",
+  S21:"Career perspectives: current profile, target position, and the actions that bridge them.",
+  S22:"Dissemination, exploitation, communication — three different things, kept apart, with a table and an IP statement.",
+  S23:"Magnitude and importance of the impact, quantified separately, tied to named policy goals.",
+  S31:"Work plan, risks, effort. Objectives → results → tasks → work packages, made visible.",
+  S32:"Host quality and hosting arrangements. Use the host's own words where they offered them.",
+  PARTA:"The portal forms. Mine the template into a field-by-field crib before typing anything live.",
+  B2:"The administrative half: CV, capacities tables, ethics, security, environment. No page limit, and no excuse for thin ethics text.",
+  B1MASTER:"The draft you write in. Name it in the phase fixtures, and say which file wins when two disagree.",
+  B1DOC:"The release format — what the supervisor and the portal actually see.",
+  SUBMIT:"The upload. Submit early; the last version submitted is the one evaluated.",
+  NEXT:"The single source of now. Its top panel carries exactly one committed action.",
+  MEM:"What survives a reorganisation: preferences, reasons, relationships. Never a path.",
+  GANTT:"The schedule, and the single source for work packages, milestones and the risk register.",
+  FN_EOD:"Closes a session: maps, Gantt, log, memory, and the one committed action.",
+  FN_META:"Audits the workspace for drift and mass. Read-only when unattended; every rule and tool change needs approval.",
+  FN_SCAN:"Surfaces new papers weekly. Reports; never writes the queue itself.",
+  FN_PANEL:"A hostile mock panel on a named draft. Scores it, never edits it.",
+  FN_TOPROMPT:"Executes what a queued brief clears it to execute, and leaves the rest untouched."
+};
+
+const VERB={feed:"feeds",inform:"informs",block:"blocks",constrain:"constrains",spine:"feeds",write:"writes",writeGated:"writes ᴳ",cond:"conditional (pending)"};
+function lab(id){return idx[id]?idx[id].label:id;}
+function conns(id){
+  const out=[],inc=[];
+  EDGES.forEach(e=>{const a=e[0],b=e[1],k=e[2];
+    if(a===id) out.push("→ "+lab(b)+" <span class='k'>"+VERB[k]+"</span>");
+    else if(b===id) inc.push("← "+lab(a)+" <span class='k'>"+VERB[k]+"</span>");});
+  let h="";
+  if(out.length) h+="<div class='cg'>"+out.join("<br>")+"</div>";
+  if(inc.length) h+="<div class='cg'>"+inc.join("<br>")+"</div>";
+  return h||"<span class='k'>no connections</span>";
+}
+
+const EMPTY_PANEL = `
+  <strong>What this map is</strong>
+  <p>Not a folder map. This answers <em>what feeds what, and what is blocking the next output</em> — the topology of the proposal, with no dates in it.</p>
+  <p><span class="k">Read it left to right.</span> Inputs on the left (research idea, evidence corpus, host, researcher, external funders) flow through the synthesis column into the section blocks, and the sections make up the two deliverables: <strong>Part B1</strong> and the <strong>administrative half</strong> — Part A plus the B2 annexes.</p>
+  <p><span class="k">The red backbone is what currently limits the next output.</span> Redraw it when the constraint moves — that redrawing is the point of this map. A backbone that is still a loop means work is going out and coming back; a backbone that has become a line means nothing is waiting on anyone else.</p>
+  <p><span class="k">The two tracks do not compete.</span> Part B1 usually waits on other people. The administrative half usually waits on you, because someone has to type it into the portal by hand. Nothing on this map can advance that for you.</p>
+  <p><span class="k">The orange band</span> at the bottom holds functions rather than files: the tasks and workflows that write into the slots above. A ᴳ marker or a dotted orange edge means the function never writes on its own — it proposes, and you approve.</p>
+  <p>Click any block to see its role, state and connections. Canonical topology lives in <code>project-brain.md</code>; this view is generated from it.</p>`;
+
+function updatePanel(n, isPinned=false){
+  if(!n){
+    panelContent.innerHTML = `
+      <div class="empty-state">${EMPTY_PANEL}</div>`;
+    return;
+  }
+  
+  const statusBadge = isPinned ? `<span class="pin-badge">PINNED</span>` : `<span class="pin-badge" style="background:#5d6d7e">${n.st.toUpperCase()}</span>`;
+  panelContent.innerHTML = `
+    <div class="panel-header">
+      <div>
+        <strong>${n.label}</strong>
+        <span class="ttid">${n.id.replace(/^FN_/,"ƒ ")}</span>
+      </div>
+      ${statusBadge}
+    </div>
+    ${DESC[n.id] ? `<div class="ttd">${DESC[n.id]}</div>` : ''}
+    <div class="ttc">
+      <div style="font-weight:700;color:#9aa0c0;margin-bottom:6px;">CONNECTIONS</div>
+      ${conns(n.id)}
+    </div>`;
+}
+
+/* ---- LEGEND -------------------------------------------------------------- */
+const L=[["active","active"],["locked","locked"],["done","done"],["dormant","dormant"],
+  ["stub","placeholder"],["transient","transient intake"],["fn","function / writer"],["pending","pending · conditional"],["slot","slot (control/memory)"]];
+document.getElementById("legend").innerHTML = L.map(function(pair){
+  var st=pair[0],lab=pair[1],f=FILL[st][0],s=FILL[st][1];
+  return '<span class="lg"><span class="sw" style="background:'+f+';border-color:'+s+'"></span>'+lab+'</span>';
+}).join("") + '<span class="lg"><span class="sw" style="background:#fff;border-color:var(--spine);border-width:2px"></span>binding constraint</span>';
+
+/* render the resting-state panel on load */
+updatePanel(null);
+</script>
+</body>
+</html>

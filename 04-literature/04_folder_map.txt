@@ -1,0 +1,33 @@
+04-literature/  (Evidence Base)
+
+STATE TAGS: [LIVE] = guides decisions, must be current · [FROZEN] = superseded, kept as record
+Untagged = reference material, created to be read not updated (age is not staleness).
+The corpora are reference BY DESIGN — only the living files at the root and the indexes are audited.
+
+Three corpora, read the same way, kept apart because they answer different questions. One index over all
+three. One seed that produces every form. Everything else is other-sources.
+│
+├── 04_folder_map.txt           ← This file
+├── README.md                   ← What lives here, and how the chain works
+├── key-papers-and-prior-art.md ← [LIVE] ★ The citation backbone: the gap, the anchors, the gap quotes
+├── literature-queue.md         ← [LIVE] ★ What to read next, and why
+├── analysis-form-seed.md       ← [LIVE] The form, and how to clone it per corpus
+├── scan-profile.md             ← [LIVE] What the two scans look for; yours to write
+│
+├── index/                      ← [LIVE] ★ One CSV per corpus, headers shipped empty. Status lives here
+│
+├── corpus-related/             ← The field: everything that is neither yours nor the host's
+│   ├── pdf/                    ← The papers
+│   ├── analysis/               ← One form per paper, in numbered domain folders you define
+│   └── scan-log.md             ← [LIVE-APPEND] The weekly scan's own memory: cutoff, presented, rejected
+│
+├── corpus-host/                ← The group you are applying to
+│   ├── pdf/
+│   └── analysis/               ← Flat: a host corpus is small enough to need no domains
+│
+├── corpus-own/                 ← Your own publications, read as an outsider would
+│   ├── pdf/
+│   └── analysis/
+│
+└── other-sources/              ← Evidence that is not a paper: conference notes, policy and statistical
+                                  reports, AI-generated reviews. One folder, descriptive filenames

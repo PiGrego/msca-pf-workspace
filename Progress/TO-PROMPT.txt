@@ -1,0 +1,34 @@
+TO-PROMPT — the async scratchpad
+
+Work that does not need this session's context goes here as a self-contained brief, and a cheaper model
+or a later run executes it. An empty file means nothing is queued; that is the normal state.
+
+Each block looks like this:
+
+=== YYYY-MM-DD · <one-line title> · [claude → <model tier>] · <any precondition, or "run anytime"> ===
+
+What:    the situation in two or three sentences. What is wrong, or what is missing, and where.
+
+Do:      the action, stated as the DEFAULT. Not "flag if unsure", not "annotate where uncertain" —
+         the fix. An escape clause will be taken on nearly every case, because the executing run has
+         less context than the run that wrote the brief, and hedging is always the locally safe move.
+
+Checked, not inferred:
+         what the author verified, and what they only believe. This is a proposal to a peer, not an
+         order: the executor has to be able to catch what the author got wrong.
+
+Exit check (measured, must pass):
+         a count, a byte count before and after, a grep whose expected value is stated here. Not
+         "verify the result". Then: on failure, stop and report — never ship a partial result.
+
+Then:    what to write where, once it passes, so the next session sees that it happened.
+
+===
+
+Two standing rules for whoever executes this file:
+
+- Execute what you are cleared for; leave the rest in place, untouched, and say so. Anything needing a
+  judgment call — a merge, a move, a delete, an archive, a state-tag change, a rule change — waits for
+  an attended session.
+- Rewrite this file containing only the items you did NOT execute. Never delete an item you did not
+  carry out. If you executed everything, leave the file empty.

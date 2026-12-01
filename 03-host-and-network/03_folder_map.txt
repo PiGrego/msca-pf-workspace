@@ -1,0 +1,19 @@
+03-host-and-network/  (Host & Network Hub)
+
+Everything about WHO the project works with: the host and supervisor, the home institution, the
+prior-art radar, and network intelligence.
+
+STATE TAGS: [LIVE] = guides decisions, must be current · [FROZEN] = was live, superseded, kept as record
+Untagged = reference material, created to be read not updated (age is not staleness).
+Meetings, correspondence and scans are reference by nature — a transcript does not go stale.
+│
+├── 03_folder_map.txt      ← This file
+├── README.md              ← What lives here and when it starts filling
+├── host/                  ← The supervisor and their group: profile, research direction, decisions
+│   ├── background/        ← Static reference on the supervisor and the group
+│   ├── correspondence/    ← Email threads and shared previews, chronological
+│   └── meetings/          ← Notes, corrected transcripts, and one decisions digest per call
+├── host-institution/      ← Institutional documents: profiles, capacities, support services
+├── home-institution/      ← Your current institution: internal process, admissibility answers
+├── cordis-scans/          ← Dated prior-art scans of funded projects, plus a roll-up ledger
+└── people-met/            ← Network intel: info days, seminars, interviews with past fellows

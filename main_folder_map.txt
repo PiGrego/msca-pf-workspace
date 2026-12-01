@@ -1,0 +1,66 @@
+{{PROJECT-ACRONYM}}/  (Master architecture map)
+
+Call: {{CALL-ID}} | Deadline: {{DEADLINE}} | {{FELLOWSHIP-TYPE}}, {{DURATION}} months
+Panel: {{PANEL}} | Host: {{HOST}} — {{SUPERVISOR}}
+
+SCOPE OF THIS FILE — complementary to the folder maps, never overlapping them.
+This map owns the folder-level picture and the folders that have no map of their own
+(Progress/, To-Do-Me/, Archive/, claude-system/, .claude/). The CONTENTS of every numbered folder are
+owned by its own NN_folder_map.txt and are not listed here — one line per folder plus where to
+start is all you get, by design. Current status → Progress/next-session.md. Stable facts and
+rules → CLAUDE.md.
+
+STATE TAGS (canonical definition; each NN map repeats the short form):
+  [LIVE] guides decisions, must be current · [FROZEN] superseded, kept as record ·
+  [LIVE-APPEND] live but append-only, never rewritten · untagged = reference, where age is not staleness.
+
+NAMING CONVENTION: date prefixes YYYY-MM(-DD), day omitted when unnecessary; kebab-case, no spaces.
+  Exceptions: paper PDFs keep "YYYY - Authors - Title" (wired to the CSV index); files shared
+  with or from the supervisor keep their names, for provenance.
+
+───────────────────────────────────────────────────────────────────
+
+├── START-HERE.md         ← [LIVE] ★ THE ENTRY POINT — first action, for a person and for Claude
+├── main_folder_map.txt   ← [LIVE] This file
+├── CLAUDE.md             ← [LIVE] Claude's operational brief, auto-loaded every session
+├── help.md               ← [LIVE] Human quick-ref: trigger phrases, model routing, skills
+├── SETUP-LADDER.md       ← [LIVE] The mounting order; Claude serves the next unchecked step
+├── THIRD-PARTY.md        ← Whose the non-original files are, and what to download yourself
+├── PLACEHOLDERS.md       ← [LIVE] The thirteen placeholder tokens and where each appears
+├── LICENSE · .gitignore · .gitattributes ← CC BY 4.0, what git ignores, line endings
+│
+├── .claude/skills/       ← The eight tools, one folder each. Hidden folder; README lists them
+├── claude-system/        ← How Claude behaves: the three homes, working conventions,
+│                           the memory taxonomy
+│
+├── Progress/             ← Live tracking. No NN map — this is its home
+│   ├── next-session.md         ← [LIVE] ★ START HERE — single source of "now"
+│   ├── gantt.html              ← [LIVE] Live Gantt, open in a browser
+│   ├── TO-PROMPT.txt           ← [LIVE] Async scratchpad; empty means nothing queued
+│   ├── project-brain.md/.html  ← [LIVE] Flow map: what feeds and blocks what (topology only)
+│   ├── chat-exports/           ← [LIVE] Exported old chats awaiting reconciliation
+│   ├── logs-and-records/       ← [LIVE-APPEND] Records you consult, never act from
+│   └── metacognition-reports/  ← [LIVE-APPEND] One report per metacognition run
+│
+├── To-Do-Me/             ← Your PRIVATE staging folder. Claude writes deliverables here and
+│                           never reads, acts on, or moves anything unprompted
+│
+├── _to_delete/           ← The deletion airlock. Claude moves things here; you empty it
+│
+├── Archive/              ← Closed and superseded content, read-only. a_ = archived project
+│                           folders, m_ = mirrors (memory, skills)
+│
+├── 01-me/                → 01_folder_map.txt · CV, eligibility, skills, publications, patents
+├── 02-project/           → 02_folder_map.txt · The research idea and its positioning
+├── 03-host-and-network/  → 03_folder_map.txt · Host, home institution, prior-art scans, network
+├── 04-literature/        → 04_folder_map.txt · Three corpora, one index, the analysis method,
+│                           and the citation backbone
+├── 05-drafts/            → 05_folder_map.txt · Part B1 and B2, figures, reviews, submissions
+├── 06-msca-kit/          → 06_folder_map.txt · Funder rules, programme docs, templates, tools
+└── 07-alternative-funding/ → 07_folder_map.txt · Parallel and backup schemes
+
+───────────────────────────────────────────────────────────────────
+
+New here? START-HERE.md — it owns the entry point, and this file does not repeat it.
+Working in a folder? Open its NN_folder_map.txt first.
+Everything else — funder facts, drafting rules, how to work — lives in CLAUDE.md and the vademecums.

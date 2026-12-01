@@ -1,0 +1,12 @@
+01-me/  ({{RESEARCHER}} — Profile & Eligibility)
+
+STATE TAGS: [LIVE] = guides decisions, must be current · [FROZEN] = was live, superseded, kept as record
+Untagged = reference material, created to be read not updated (age is not staleness).
+│
+├── 01_folder_map.txt   ← This file
+├── README.md           ← What lives here and when it starts filling
+└── academic-eval/      ← Citation and impact metrics: publication list, profile exports, summary metrics
+
+Not yet present, and expected: the eligibility record (experience calculation + mobility check), the
+CV, a skills portfolio, the thesis, prior project reports, and an inventory of published outputs —
+whatever your field counts as evidence that you can deliver the work.
