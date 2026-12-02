@@ -56,6 +56,7 @@ Each of these is stable across calls, which is why it is here rather than in a d
 - **Part B1:** 10 pages, hard cap. Excellence 50% · Impact 30% · Implementation 20%. *Verify against the current Work Programme.*
 - **Scoring:** 0–5 per criterion. Threshold 3/5 on each criterion and ≥70% overall. *Verify against the current Work Programme.*
 - **Fellowship types:** European — 12–24 months at a host in the EU or an associated country. Global — 12–24 months outgoing plus a 12-month return phase. *Verify against the current Work Programme.*
-- **Mobility rule:** you must not have resided or carried out your main activity (work, studies) in the host country for more than 12 months in the 36 months immediately before the deadline. *Verify against the current Work Programme.*
+- **Mobility rule:** you must not have resided or carried out your main activity (work, studies) in the host country (for Global: the country of the outgoing host) for more than 12 months in the 36 months immediately before the deadline. *Verify against the current Work Programme.*
 - **Experience cap:** at most 8 years of full-time-equivalent research experience from the PhD award to the deadline, less career breaks and the other deductions (2026–27). *Verify the current figure against the Work Programme.*
-- **Resubmission:** a proposal with the *same host and the same researcher* that scored below 80% may not be resubmitted the following year (2026–27). *Verify against the Work Programme.*
+- **Resubmission:** a proposal with the *same host and the same researcher* (for Global, also the same outgoing-phase
+  partner) that scored below 80% may not be resubmitted the following year (2026–27). *Verify against the Work Programme.*

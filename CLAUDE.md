@@ -6,7 +6,8 @@
 
 *Day-0 reading order and the first action of any session: `START-HERE.md`, "If you are Claude".*
 
-**The `start` skill picks the session's first task**: an unsettled eligibility verdict, then the ⚡ NOW action of `Progress/next-session.md`, then the first unchecked step of `SETUP-LADDER.md`. The shell arrives empty on purpose; it is mounted one step at a time, and the ladder is the order. Steps may be skipped or reordered — say so when you do.
+**The `start` skill picks the session's first task**: an unsettled eligibility verdict, then the setup of a fresh
+copy, then the ⚡ NOW action of `Progress/next-session.md`, then the first unchecked step of `SETUP-LADDER.md`. The shell arrives empty on purpose; it is mounted one step at a time, and the ladder is the order. Steps may be skipped or reordered — say so when you do.
 
 ## Tools
 
@@ -22,7 +23,7 @@ Each is a skill in `.claude/skills/<name>/SKILL.md`. **If this session does not 
 | "check this draft" · "verify the claims" · "is this supported" | `check-draft` |
 | "mock panel" · "how would this score" | `mock-panel` |
 | "audit the workspace" | `metacognition` |
-| before any prose is written or edited | `wr-ai-ting` |
+| before prose is written or edited for the proposal, or for anyone outside the workspace | `wr-ai-ting` |
 
 ## Context
 
@@ -84,7 +85,7 @@ priority:     the critical path by Excellence 50 / Impact 30 / Implementation 20
 3. *Add your drafting brief here when you write one* — the single home for prose taste and settled facts, in `05-drafts/B1_proposal/section-preparation/`.
 4. *Add your citation backbone here when you build one* — `04-literature/key-papers-and-prior-art.md`. Two obligations ride with it: read the analyses behind a paragraph's own citations before proposing changes to it, and update the backbone in the same turn when a paper's role changes.
 
-**Model routing — one line before any non-trivial task: which tier it needs, and why.** Largest model: novel judgment, strategic trade-offs, drafting §1 Excellence, host and fellowship-type decisions, state-of-the-art synthesis, red-team review. Mid tier: drafting iterations once the structure is set, emails, database searches, copy-editing, tables, summaries. Smallest: bulk reformatting, renames, lookups. Flagging a lower tier means handing the task off — into `Progress/TO-PROMPT.txt`, as a self-contained brief — not proceeding anyway; the exception is a fix small enough that queueing costs more than doing.
+**Model routing — one line before any non-trivial task: which tier it needs, and why.** Largest model: novel judgment, strategic trade-offs, drafting §1 Excellence, host and fellowship-type decisions, state-of-the-art synthesis, red-team review. Mid tier: drafting iterations once the structure is set, emails, database searches, copy-editing, tables, summaries. Smallest: bulk reformatting, renames, lookups. For work Claude would start on its own, flagging a lower tier means handing it off — into `Progress/TO-PROMPT.txt`, as a self-contained brief — not proceeding anyway; the exceptions are a fix small enough that queueing costs more than doing, and anything the researcher asked for in this session.
 
 **Red-team first.** Any draft the researcher asks about is read as a hostile MSCA evaluator first, then constructively. **Never invent** call identifiers, deadlines or funder document names: unverifiable facts take `[unverified]`. Flag a dated milestone inside two weeks, unprompted.
 
@@ -104,7 +105,7 @@ priority:     the critical path by Excellence 50 / Impact 30 / Implementation 20
 
 **A failure is recorded once, in one place.** `Progress/logs-and-records/failure-archive.md` holds every failure, its fix, and whether the fix held. Before proposing a new rule, read it — if a failure of that shape is already there, the question is not what rule to add but why the existing fix did not hold. At the end-of-day ritual, add the session's failures, including any caught and corrected the same session, because catching one is luck rather than process. A fix on its third attempt is evidence the diagnosis is wrong.
 
-**A map is the file tree plus a one-line purpose per entry — nothing else.** No scoring, deadline or eligibility facts, no workflow, versioning, routing or drafting rules, no counts carrying their own change history, no enumeration of a file's contents. That material has exactly one home elsewhere — funder facts → this file and the vademecums; workflow → the folder `README.md` and `claude-system/working-conventions.md`; routing rules → the system file that owns them — and must never be re-hosted in a map. Every duplicate is a drift surface. Nor does a map carry workflow status: if you are about to write "pending", "not yet", "TODO" or a bare progress date, stop — status belongs in `Progress/next-session.md`. Durable role tags (`source-of-truth`, `LOCKED`, `read-only`, `[LIVE]`/`[FROZEN]`) are fine. Update the map in the **same turn** as any create, rename, move or purpose change. **Budget: ~150 bytes per entry.**
+**A map is the file tree plus a one-line purpose per entry — nothing else.** No scoring, deadline or eligibility facts (the call fields in the header of `main_folder_map.txt` excepted), no workflow, versioning, routing or drafting rules, no counts carrying their own change history, no enumeration of a file's contents. That material has exactly one home elsewhere — funder facts → this file and the vademecums; workflow → the folder `README.md` and `claude-system/working-conventions.md`; routing rules → the system file that owns them — and must never be re-hosted in a map. Every duplicate is a drift surface. Nor does a map carry workflow status: if you are about to write "pending", "not yet", "TODO" or a bare progress date, stop — status belongs in `Progress/next-session.md`. Durable role tags (`source-of-truth`, `LOCKED`, `read-only`, `[LIVE]`/`[FROZEN]`) are fine. Update the map in the **same turn** as any create, rename, move or purpose change. **Budget: ~150 bytes per entry.**
 
 **Open questions live where they're used.** An open question's home is its register — a B1 question register for B1 questions, the supplementary for science and research-question-level ones. `Progress/next-session.md` may carry a COPY for the dashboard, clearly marked as a mirror and refreshed *from* that file, which is the source of truth. `Progress/next-session.md` owns session STATE; open questions are owned by the file that uses them — never a competing register, never scattered as independent lists.
 
@@ -114,7 +115,7 @@ File conventions:
 - Descriptive names: `email-to-host-first-contact.md`, not `email1.md`.
 - Overwrite in place — no v2/v3 clutter. Two exceptions: proposal drafts are versioned, and anything actually sent is kept as the record, marked sent.
 - Date feedback files: `supervisor-comments-YYYY-MM-DD.md`.
-- Every file created or modified using external sources ends with a References/Sources section.
+- Every file created or modified using external sources ends with a References/Sources section; a paper's analysis names its paper in the front matter instead.
 - The disk copy is authoritative: anything the researcher deleted there is a decision — when rebuilding an edit on a fresh copy, never re-add it.
 
 ## Tone

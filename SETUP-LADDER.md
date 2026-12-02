@@ -22,7 +22,7 @@ There is nothing to install: every tool is a skill already in `.claude/skills/`.
 - [ ] **2 · Read the rules, when you like.** Optional: skim `CLAUDE.md` and strike what you disagree with.
   They are yours now. · **[you]** · Unlocks model routing, the red-team default, and the writing pass.
 
-- [ ] **3 · Start the session rhythm.** Close your first session with `/end-of-day`. Leave work for later
+- [ ] **3 · Start the session rhythm.** Close your first session with `/end-of-day`, which ticks this step. Leave work for later
   in `Progress/TO-PROMPT.txt` and run it with `/to-prompt`. · **[together]** · Unlocks the daily loop: a
   session that closes itself, and a scratchpad that empties itself.
 

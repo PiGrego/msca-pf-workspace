@@ -10,8 +10,7 @@ Available:    from the first minute
 Runs:         on request
 Writes:       the Context block and the placeholder tokens, the Gantt deadline, the ladder, next-session.md,
               and, on a yes, the eligibility record in 01-me/
-Exit check:   no `{{` token is left outside PLACEHOLDERS.md, README.md and .claude/ (count them with a
-              grep); every field the researcher did not know reads `not yet`, and none was guessed
+Exit check:   no `{{` token is left outside PLACEHOLDERS.md, README.md and .claude/ (count them with `grep -rlI`, which skips the PDFs); every field the researcher did not know reads `not yet`, and none was guessed
 ```
 
 ## Where are we?
@@ -19,8 +18,8 @@ Exit check:   no `{{` token is left outside PLACEHOLDERS.md, README.md and .clau
 Take the first line that applies, and serve that one thing: the step, its first physical action, its
 time-box. No menu.
 
-1. `CLAUDE.md`'s Eligibility line reads *looks ineligible* or *unclear* → that comes first: what is still open, and the
-   one action that would settle it. Work on the proposal goes on only if the researcher says so.
+1. `CLAUDE.md`'s Eligibility line reads *looks ineligible* or *unclear* and does not say *researcher continues*
+   → that comes first: what is still open, and the one decision that would settle it.
 2. Its Context block still holds `{{` tokens → **Setup**, below.
 3. `Progress/next-session.md` has a ⚡ NOW action written by a close → serve it.
 4. The first unchecked step of `SETUP-LADDER.md`. If it is tagged `[you]`, say it in one line and offer the
@@ -32,7 +31,8 @@ time-box. No menu.
 that repository private? If it is public or they are not sure, say that everything committed becomes
 public, and wait; never change a repository's visibility yourself. And: what they type here leaves their
 computer. Have they checked their Claude account's data setting, and does their institution have a rule on
-AI tools and unpublished work?
+AI tools and unpublished work? If they have not checked, say where (the privacy settings of
+their Claude account) and go on: the decision is theirs.
 
 **2 · Eligibility, before everything else.** It can end the application, so it costs the first five minutes.
 Ask only: European or Global; which call; the host country; the date the PhD was awarded; every country
@@ -53,11 +53,13 @@ record the arithmetic in `01-me/`.
 
 **If it looks ineligible**, stop here and say so plainly. Name what would change it, checked against the
 rules: another host country, a later call, an exception that may apply, the other fellowship type. The
-⚡ NOW action becomes that decision, or the question to the national contact point. Ladder step 1 stays
-unticked. Continue with the rest only if the researcher asks to. **If unclear**, the question to the national
-contact point is the ⚡ NOW action, and the setup goes on.
+⚡ NOW action becomes that decision; asking their national contact point is one route, and the
+researcher writes to them (draft the message only if asked). Ladder step 1 stays unticked. If the
+researcher wants to go on anyway, add *— researcher continues, YYYY-MM-DD* to the Eligibility line and
+continue. **If unclear**, the same, and the setup goes on.
 
-**3 · The rest, in two short groups.** "Don't know yet" is a full answer: write `not yet`. *You*: name as it
+**3 · The rest, in two short groups.** "Don't know yet" is a full answer: write `not yet`, or `—` in a
+map's header line. *You*: name as it
 goes on the proposal, current institution, GitHub account if any. *The project*: the topic in one clause,
 acronym, host, supervisor, co-supervisor, months, panel.
 

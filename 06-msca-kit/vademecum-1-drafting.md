@@ -58,8 +58,8 @@ co-author; use it transparently and disclose which tool, for what purpose, and t
 substantially shaped the work; verify every AI-generated citation independently — invented citations are
 a named risk; do not upload unpublished or sensitive material to a tool without assurance it will not be
 reused. A disclosure statement is expected in Part B2 when generative AI was used in preparing the
-proposal, naming the tool, the purpose, the sections, its limitations, and confirming that citations
-were checked. The 2026 Guide puts it at the end of Part B2 (section on artificial
+proposal, naming the tool, the purpose and the sections (the Guide); its limitations and a statement that
+citations were checked are what the Living Guidelines add. The 2026 Guide puts it at the end of Part B2 (section on artificial
 intelligence, p. 17–18). **Verify the placement against the current Guide before submitting.**
 
 ### Drafting-mechanics checklist

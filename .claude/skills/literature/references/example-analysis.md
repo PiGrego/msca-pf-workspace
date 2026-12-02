@@ -1,6 +1,6 @@
 ---
-# EXAMPLE — every field is INVENTED, in a field chosen to be nothing like yours. The paper, the authors
-# and the numbers do not exist. It shows the shape; delete it once you have written a real one.
+# EXAMPLE — every field is INVENTED: the paper, the authors and the numbers do not exist.
+# It shows the shape of an analysis. Nothing in it is evidence about any field.
 title: "Sampling protocols for soil organic carbon accounting: a review of reported practice"
 authors: Halvorsen, K.; Adeyemi, T.; Brandt, L.
 year: 2021

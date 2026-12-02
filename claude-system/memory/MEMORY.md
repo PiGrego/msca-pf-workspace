@@ -4,5 +4,5 @@
 future session whether to open it. No frontmatter, no bodies — this file is the index, and it is read
 at the start of every session, so every line here costs attention.*
 
-*Start with a `user_` file about yourself and a `project_` file about the proposal. The rest earn their
-way in.*
+*It starts empty. The first notes are usually about how you like to work: what `CLAUDE.md` already
+holds does not belong here. The rest earn their way in.*

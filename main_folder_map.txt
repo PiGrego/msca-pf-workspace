@@ -35,6 +35,7 @@ NAMING CONVENTION: date prefixes YYYY-MM(-DD), day omitted when unnecessary; keb
 │                           the memory taxonomy
 │
 ├── Progress/             ← Live tracking. No NN map — this is its home
+│   ├── README.md               ← What each file here is for
 │   ├── next-session.md         ← [LIVE] ★ START HERE — single source of "now"
 │   ├── gantt.html              ← [LIVE] Live Gantt, open in a browser
 │   ├── TO-PROMPT.txt           ← [LIVE] Async scratchpad; empty means nothing queued

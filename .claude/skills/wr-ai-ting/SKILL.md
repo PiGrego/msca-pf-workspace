@@ -96,7 +96,7 @@ Two clauses, grammatically parallel, semantically opposed, no word negated. The 
 
 **Test:** the halves are parallel in structure and each restates the other in inverted terms.
 
-**Carve-out, important in technical prose.** Parallel halves are fine when each carries distinct measured, cited or specified content. "The sample dries in 2 h and rehydrates in 40 min" is a fact with a parallel shape. "Carbon is measured by combustion; density is measured by core volume" is two methods, not one rhetorical move. Flag only when the second half adds no new content, only a reversal of the first.
+**Carve-out, important in technical prose.** Parallel halves are fine when each carries distinct measured, cited or specified content. "The survey ran for 2 weeks and the follow-up for 6 months" is a fact with a parallel shape. "Income is measured from tax records; health is measured by self-report" is two methods, not one rhetorical move. Flag only when the second half adds no new content, only a reversal of the first.
 
 ### 3. Aphoristic closers
 
@@ -110,7 +110,7 @@ A sentence that ends a paragraph by restating the paragraph as a maxim.
 
 Distinguish two kinds of triad.
 
-*Enumerative:* three real, distinct things. "Depth, density and carbon content." Fine anywhere. Common and correct in technical writing.
+*Enumerative:* three real, distinct things. "Age, income and region." Fine anywhere. Common and correct in technical writing.
 
 *Rhetorical:* three items chosen for cadence, where one or two would carry the same content. "Cost, effort and complexity." Padding.
 

@@ -17,7 +17,7 @@ Programme itself, never from a digest, a course deck, or a remembered figure.*
 
 ## 1. The timeline
 
-Dates are given relative to `{{DEADLINE}}`, because that is the only fixed point. Fill in the real ones
+Dates are given relative to the call deadline, because that is the only fixed point. Fill in the real ones
 in the Gantt, not here.
 
 | When | Item | Owner |
@@ -45,7 +45,7 @@ current bar in the Work Programme.
 
 **Your institution's internal cut-off is not in this workspace.** A host research office usually has its
 own internal calendar, weeks before the call deadline, and a summer or holiday closure that is a real
-risk window. Ask `{{HOST}}`'s research office for both, and do not assume they mirror `{{HOME-INSTITUTION}}`'s.
+risk window. Ask the host's research office for both, and do not assume they mirror your home institution's.
 
 ---
 
@@ -99,7 +99,8 @@ does not save partially-valid screens gracefully.
 
 **One warning.** Administrative form templates have been published with a mismatched call identifier in
 their own header text — a template artefact, not the real field content. Do not trust any single document
-for `{{CALL-ID}}`; confirm it on the live portal record.
+for the call identifier; confirm it on the live portal
+record.
 
 ---
 

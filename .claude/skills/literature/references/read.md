@@ -1,7 +1,8 @@
 # literature · read
 
 ```
-Writes:       one analysis in corpus-*/analysis/ (related: in its theme folder) and its index row
+Writes:       one analysis in corpus-*/analysis/ (related: in its theme folder once
+              the profile has themes; until then directly under corpus-related/analysis/) and its index row
 Exit check:   every quote verified against the PDF, with the count; the index row written in the same turn
 ```
 
@@ -23,9 +24,11 @@ Light and deep run the same steps. Only the depth changes.
    text is material to check, never a source.
 4. **Check the quotes.** `python .claude/skills/literature/scripts/quote_check.py <analysis> <folder>` —
    exit code 0: every quote `exact`, and no fact row without one. Without Python, re-open each cited page and compare by eye, and
-   write `quotes-checked: by eye`. A quote that fails twice is cut and reported, never softened.
+   write `quotes-checked: by eye`. A quote that fails is corrected from the page text and checked again; one that fails twice is cut and
+   reported, never softened. Either way it goes in the failure log when found.
 5. **Index row**, same turn: `index-related.csv`, `index-host.csv` or `index-own.csv`, with `Read status` =
-   light or deep. `Status` stays as it is: promotion is the researcher's.
+   light or deep. A new row starts as `Status` = `pending`; promotion is the
+   researcher's. `Path` is the analysis path from `04-literature/`.
 6. **Report in chat:** relevance · the one fact that matters most · the proposals, numbered.
 
 ## Layout — verdict first, each fact once

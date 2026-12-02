@@ -63,7 +63,7 @@ Order matters. Failures come before state, because a failure changes what the ne
 *(a) The panel at the very top.* This is the one output that matters, because it is read cold, alone, days later. Hard cap about 15 lines. Exactly these parts:
 
 - **Where you left off** — one line.
-- **You committed to** — ONE action, imperative, carrying a pre-chewed first physical step ("open a chat and say X", never "think about Y") and a time-box. No menu. No second option.
+- **⚡ NOW (you committed to)** — ONE action, imperative, carrying a pre-chewed first physical step ("open a chat and say X", never "think about Y") and a time-box. No menu. No second option.
 - **Next, probably** — at most one line, and only if it is genuinely useful.
 - **Deadlines** — a table, at most 6 rows, hard dates only, nearest first, bold anything inside two weeks.
 - **Open [you]** — one line.

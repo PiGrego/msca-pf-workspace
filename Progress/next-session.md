@@ -12,10 +12,9 @@
 
 | When | What |
 | --- | --- |
-| **`{{DEADLINE}}`** | call deadline |
-| — | your host institution's internal cut-off (ask for it; it is rarely published) |
+| `{{DEADLINE}}` | call deadline |
 
-**Open [you]:** —
+**Open [you]:** ask the host's research office for its internal cut-off; it is rarely published.
 
 **─── STOP READING HERE. Everything below is Claude's state-restore, not yours. ───**
 

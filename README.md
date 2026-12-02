@@ -14,7 +14,7 @@ they are: each exists because something went wrong without it.
    Nothing to install beyond Claude itself. In Cowork, select the folder and say *"Read CLAUDE.md and START-HERE.md"* first.
 3. **Type `/start`.** Claude checks your eligibility with you, then interviews you and fills in the workspace.
 
-From then on a working session is: *"next ladder step"* to open, the work, *"end of day"* to close. You
+From then on a working session is: *"what do I do now?"* to open, the work, *"end of day"* to close. You
 need a Claude plan that includes Claude Code or Cowork; no programming, and no git beyond step 1.
 Python with a PDF reader (poppler, or the pypdf package) is optional: with it, every quote taken from a paper
 is checked by a script; without it, Claude checks each one by re-reading the page.
