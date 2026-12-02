@@ -39,7 +39,7 @@ version submitted is the one evaluated.
 
 **Cross-year resubmission restriction — a different thing from those re-uploads.** A proposal with the same
 host organisation and the same researcher that scored below 80% must not be resubmitted the following year
-(Work Programme 2026–27, p. 80–81), and only one proposal per researcher per call is allowed. First-time applicants are unaffected now; the consequence is forward-looking, which
+(Work Programme 2026–27, p. 80), and only one proposal per researcher per call is allowed. First-time applicants are unaffected now; the consequence is forward-looking, which
 is why V2 sets the working target at the resubmission bar rather than the funding threshold. Verify the
 current bar in the Work Programme.
 

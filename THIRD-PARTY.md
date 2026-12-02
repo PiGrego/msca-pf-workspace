@@ -30,10 +30,10 @@ citizen science. Freely published by their authors; check with them before reusi
 know: the Feedback to Policy Report, the generative-AI guidance, the Green Charter guidance for section 8, the
 IP-management fact sheet.
 
-**Known to be dated** — the Work Programme, MSCA part, is the copy of December 2025 whose text layer still
-reads DRAFT on almost every page; the general annexes were updated on 29 September 2026 and the list of
-participating countries on 7 October 2026. The Guide, the 8-year note and its spreadsheet are for the 2026
-call. Take the current ones from the Funding & Tenders Portal before relying on them.
+**Editions shipped** — the Work Programme 2026–2027, MSCA part, as amended by Decision C(2026) 6687 of
+29 September 2026; its General Annexes of the same date; the list of participating countries V4.2 of
+7 October 2026. The Guide for Applicants, the 8-year note and its spreadsheet are the 2026 call's: no 2027
+edition was published when this kit was put together. Check the Funding & Tenders Portal for newer ones.
 
 ## Useful, but not redistributable — get them yourself
 

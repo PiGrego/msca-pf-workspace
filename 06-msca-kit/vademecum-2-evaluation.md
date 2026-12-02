@@ -66,7 +66,7 @@ remembered phrasing is a rubric you invented.
 - **Overall funding threshold**, as a percentage.
 - **Resubmission bar** — a *different rule*: a proposal with the same host organisation **and** the same
   researcher that scored below 80% must not be resubmitted the following year (Work Programme 2026–27,
-  p. 80–81). A different host is not barred.
+  p. 80). A different host is not barred.
 
 Take the first two from the MSCA-specific Work Programme text, not from the generic annexes: the
 MSCA figure is the stricter one and it governs. The third is forward-looking — this year's score decides whether
